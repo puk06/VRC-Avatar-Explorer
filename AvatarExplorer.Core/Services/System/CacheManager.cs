@@ -49,10 +49,12 @@ public class CacheManager<T, TValue>(TValue? defaultValue = default) where T : n
     /// <param name="key">確認するキー。</param>
     /// <returns>存在すれば <see langword="true"/>。</returns>
     public virtual bool ContainsKey(T key) => _cache.ContainsKey(key);
+
     /// <summary>指定したキーとそれに関連付けられた値をキャッシュから削除します。</summary>
     /// <param name="key">削除するキー。</param>
     /// <returns>削除に成功した場合は <see langword="true"/>。</returns>
     public virtual bool Remove(T key) => _cache.Remove(key);
+
     /// <summary>キャッシュのすべてのエントリを削除します。</summary>
     public virtual void Clear() => _cache.Clear();
 }

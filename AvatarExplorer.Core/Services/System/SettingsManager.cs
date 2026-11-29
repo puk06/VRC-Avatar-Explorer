@@ -14,8 +14,10 @@ public class SettingsManager<T>(string filePath) where T : class, new()
 
     /// <summary>現在の設定インスタンス。</summary>
     public T Settings => _settings;
+
     /// <summary>設定を保存する JSON ファイルのパス。</summary>
     public string FilePath { get; } = filePath;
+
     /// <summary>設定ファイルに記録されるマイグレーションバージョン。読み込み時に取得され、保存時に書き込まれます。</summary>
     public int MigrationVersion { get; set; }
 

@@ -12,6 +12,7 @@ public class ErrorLogWriter : IDisposable
     private bool _disposed = false;
     private StreamWriter? _writer;
     private readonly Lock _syncLock = new();
+
     /// <summary>アプリケーション全体で共有される <see cref="ErrorLogWriter"/> のシングルトンインスタンスを取得します。</summary>
     public static readonly ErrorLogWriter Instance = new();
 

@@ -43,6 +43,7 @@ public record BoothItem
     public CategoryInfo Category { get; init; } = new();
 
     // これより下はAEの値
+
     /// <summary>
     /// 商品名とカテゴリから推定された AvatarExplorer のアイテムカテゴリ。
     /// </summary>

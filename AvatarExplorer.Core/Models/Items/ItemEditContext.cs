@@ -10,32 +10,46 @@ public class ItemEditContext
 {
     /// <summary>新しいタイトル。null の場合は変更されません。</summary>
     public string? Title { get; set; }
+
     /// <summary>新しい作者名。null の場合は変更されません。</summary>
     public string? Author { get; set; }
+
     /// <summary>新しい作者ID。null の場合は変更されません。</summary>
     public string? AuthorId { get; set; }
+
     /// <summary>新しいサムネイルURL。null の場合は変更されません。</summary>
     public string? ThumbnailUrl { get; set; }
+
     /// <summary>新しいBooth商品ID。null の場合は変更されません。</summary>
     public int? BoothId { get; set; }
+
     /// <summary>新しいアイテムタイプ。null の場合は変更されません。</summary>
     public ItemType? ItemType { get; set; }
+
     /// <summary>新しいカスタムカテゴリ名。null の場合は変更されません。</summary>
     public string? CustomCategory { get; set; }
+
     /// <summary>新しい対応アバター一覧。null の場合は変更されません。</summary>
     public IEnumerable<string>? SupportedAvatars { get; set; }
+
     /// <summary>すべてのアバターに対応するかどうか。null の場合は変更されません。</summary>
     public bool? SupportsAllAvatars { get; set; }
+
     /// <summary>新しい実装済みアバター一覧。null の場合は変更されません。</summary>
     public IEnumerable<string>? ImplementedAvatars { get; set; }
+
     /// <summary>新しいメモ。null の場合は変更されません。</summary>
     public string? ItemMemo { get; set; }
+
     /// <summary>新しいアイテムパス。null の場合は変更されません。</summary>
     public string? ItemPath { get; set; }
+
     /// <summary>新しいタグ一覧。null の場合は変更されません。</summary>
     public IEnumerable<string>? Tags { get; set; }
+
     /// <summary>新しい非表示フラグ。null の場合は変更されません。</summary>
     public bool? IsHidden { get; set; }
+
     /// <summary>新しい共通素体チェック除外フラグ。null の場合は変更されません。</summary>
     public bool? SkipIndirectCommonAvatarCheck { get; set; }
 

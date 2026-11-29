@@ -8,18 +8,22 @@ namespace AvatarExplorer.Core.Extensions;
 public static class EnumExtensions
 {
     private const char FilterSplitter = '|';
+
     /// <summary>列挙値に付与された <see cref="LocalizationKeyAttribute"/> のローカライズキーを取得します。</summary>
     /// <param name="value">対象の列挙値。</param>
     /// <returns>ローカライズキー。属性がない場合は null。</returns>
     public static string? GetLocalizationKey(this Enum value) => value.GetAttribute<LocalizationKeyAttribute>()?.Key;
+
     /// <summary>列挙値に付与された <see cref="ExtensionsFilterAttribute"/> の拡張子フィルタを分割して取得します。</summary>
     /// <param name="value">対象の列挙値。</param>
     /// <returns>拡張子フィルタの配列。属性がない場合は null。</returns>
     public static string[]? GetExtensionFilters(this Enum value) => value.GetAttribute<ExtensionsFilterAttribute>()?.Filter.Split(FilterSplitter) ?? null;
+
     /// <summary>列挙値に付与された <see cref="FileNamesFilterAttribute"/> のファイル名フィルタを分割して取得します。</summary>
     /// <param name="value">対象の列挙値。</param>
     /// <returns>ファイル名フィルタの配列。属性がない場合は null。</returns>
     public static string[]? GetFileNameFilters(this Enum value) => value.GetAttribute<FileNamesFilterAttribute>()?.Filter.Split(FilterSplitter) ?? null;
+
     /// <summary>列挙値が <see cref="NonSelectableAttribute"/> を持たない（選択可能である）かどうかを判定します。</summary>
     /// <param name="value">対象の列挙値。</param>
     /// <returns>選択可能な場合は true。</returns>

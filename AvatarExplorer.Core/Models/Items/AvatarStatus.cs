@@ -7,6 +7,7 @@ public class AvatarStatus
 {
     /// <summary>このアイテムが対象アバターに直接対応しているかどうかを示します。</summary>
     public bool IsSupported { get; set; }
+
     /// <summary>このアイテムが共通素体を通じて対応しているかどうかを示します。</summary>
     public bool IsCommon { get; set; }
 
@@ -15,11 +16,13 @@ public class AvatarStatus
 
     /// <summary>このアイテムがすべてのアバターに対応しているかどうかを示します。</summary>
     public bool IsSupportedAllAvatars { get; set; }
+
     /// <summary>このアイテムがすべてのアバターに対応しておらず、対応アバターも未設定であるかどうかを示します。</summary>
     public bool IsSupportedAvatarNone { get; set; }
 
     /// <summary>直接対応または共通素体対応のいずれかであるかどうかを示します。</summary>
     public bool IsSupportedOrCommon => IsSupported || IsCommon;
+
     /// <summary>共通素体経由のみに対応し、直接の対応はないかどうかを示します。</summary>
     public bool IsOnlyCommon => IsCommon && !IsSupported;
 }

@@ -8,6 +8,7 @@ using Microsoft.Win32;
 namespace AvatarExplorer.Core.Services.System;
 
 #pragma warning disable CA1416
+
 /// <summary>
 /// Windows と Linux での URL スキーム（プロトコルハンドラ）の登録・解除・状態確認を管理するサービス。
 /// 自身のプロセスをハンドラとして登録し、既存の登録はバックアップから復元できます。
@@ -16,6 +17,7 @@ public static class SchemeService
 {
     /// <summary>AvatarExplorer 用の URL スキーム名 ("vrcae")。</summary>
     public const string ProtocolVRCAE = "vrcae";
+
     /// <summary>Booth Library Manager 用の URL スキーム名 ("booth-library-manager")。</summary>
     public const string ProtocolBLM = "booth-library-manager";
 

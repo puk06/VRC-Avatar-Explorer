@@ -15,18 +15,25 @@ public class ItemNavigationService
 {
     /// <summary>アバターを表すIdentifierのプレフィックス（"avatar"）です。</summary>
     public const string AvatarPrefix = "avatar";
+
     /// <summary>作者を表すIdentifierのプレフィックス（"author"）です。</summary>
     public const string AuthorPrefix = "author";
+
     /// <summary>組み込みのタイプカテゴリを表すIdentifierのプレフィックス（"type"）です。</summary>
     public const string TypePrefix = "type";
+
     /// <summary>カスタムカテゴリを表すIdentifierのプレフィックス（"custom"）です。</summary>
     public const string CustomPrefix = "custom";
+
     /// <summary>アイテムを表すIdentifierのプレフィックス（"item"）です。</summary>
     public const string ItemPrefix = "item";
+
     /// <summary>フォルダを表すIdentifierのプレフィックス（"folder"）です。</summary>
     public const string FolderPrefix = "folder";
+
     /// <summary>ファイルの拡張子を表すIdentifierのプレフィックス（"extension"）です。</summary>
     public const string ExtensionPrefix = "extension";
+
     /// <summary>ファイルを表すIdentifierのプレフィックス（"file"）です。</summary>
     public const string FilePrefix = "file";
 
@@ -96,11 +103,13 @@ public class ItemNavigationService
 
         return _state.Push(state);
     }
+
     /// <summary>
     /// 選択状態を一つ前に戻します（最後にプッシュしたノードをポップします）。
     /// </summary>
     /// <returns>ポップされた選択ノード。これ以上戻せない場合は <c>null</c>。</returns>
     public SelectionNode? Undo() => _state.Pop();
+
     /// <summary>
     /// すべての選択状態を解除し、ルート（初期状態）に戻します。パスのキャッシュもクリアされます。
     /// </summary>
@@ -109,6 +118,7 @@ public class ItemNavigationService
         _state.Clear();
         _pathCache.Clear();
     }
+
     /// <summary>
     /// 指定したIdentifierの状態まで選択履歴を一気に戻します。
     /// </summary>
@@ -126,6 +136,7 @@ public class ItemNavigationService
 
     /// <summary>現在の選択状態（最後にプッシュされたノード）を取得します。何も選択されていない場合は <c>null</c>。</summary>
     public SelectionNode? CurrentState => _state.Current;
+
     /// <summary>現在の選択履歴（ルートから現在までの全ノード）を取得します。</summary>
     /// <returns>ルートから現在の順に並んだ選択ノードの列挙可能なコレクション。</returns>
     public IEnumerable<SelectionNode> GetCurrentSelectionNodes() => _state.GetCurrentSelectionNodes();
@@ -141,6 +152,7 @@ public class ItemNavigationService
 
         return avatarId;
     }
+
     /// <summary>現在選択されているアイテム（<c>item:</c>）のID部分を取得します。</summary>
     /// <returns>アイテムID。アイテムが選択されていない場合は <c>null</c>。</returns>
     public string? GetCurrentItemId() => _state.FirstOrDefault(ItemPrefix)?.Value;

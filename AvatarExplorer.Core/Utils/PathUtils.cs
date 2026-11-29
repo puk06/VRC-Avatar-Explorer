@@ -16,22 +16,27 @@ public static class PathUtils
     /// <param name="root">アプリルートフォルダのパス。</param>
     /// <returns>database フォルダのパス。</returns>
     public static string GetDatabaseFolderPath(string root) => Path.Combine(root, "database");
+
     /// <summary>アプリルート配下の backups フォルダのパスを取得します。</summary>
     /// <param name="root">アプリルートフォルダのパス。</param>
     /// <returns>backups フォルダのパス。</returns>
     public static string GetBackupFolderPath(string root) => Path.Combine(root, "backups");
+
     /// <summary>アプリルート配下の images フォルダのパスを取得します。</summary>
     /// <param name="root">アプリルートフォルダのパス。</param>
     /// <returns>images フォルダのパス。</returns>
     public static string GetImagesFolderPath(string root) => Path.Combine(root, "images");
+
     /// <summary>アプリルート配下の items フォルダのパスを取得します。</summary>
     /// <param name="root">アプリルートフォルダのパス。</param>
     /// <returns>items フォルダのパス。</returns>
     public static string GetItemsFolderPath(string root) => Path.Combine(root, "items");
+
     /// <summary>アプリルート配下の settings フォルダのパスを取得します。</summary>
     /// <param name="root">アプリルートフォルダのパス。</param>
     /// <returns>settings フォルダのパス。</returns>
     public static string GetSettingsFolderPath(string root) => Path.Combine(root, "settings");
+
     /// <summary>アプリルート配下の logs フォルダのパスを取得します。</summary>
     /// <param name="root">アプリルートフォルダのパス。</param>
     /// <returns>logs フォルダのパス。</returns>
@@ -46,6 +51,7 @@ public static class PathUtils
     /// <param name="filePath">判定対象のファイルパス。</param>
     /// <returns>.unitypackage の場合は true。</returns>
     public static bool IsUnitypackageFile(string filePath) => Path.GetExtension(filePath).Equals(".unitypackage", StringComparison.CurrentCultureIgnoreCase);
+
     /// <summary>指定したファイルが .pdf ファイルかどうかを拡張子で判定します。</summary>
     /// <param name="filePath">判定対象のファイルパス。</param>
     /// <returns>.pdf の場合は true。</returns>

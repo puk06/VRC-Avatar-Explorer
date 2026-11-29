@@ -11,12 +11,14 @@ public class CommonAvatar(string groupName) : AbstractDatabaseItem, IIdentifiabl
 {
     /// <summary>共通素体グループの名前です。</summary>
     [JsonInclude] public string GroupName { get; private set; } = groupName;
+
     /// <summary>このグループに含まれるアバターの識別子（Identifier）一覧です。</summary>
     [JsonInclude] public ImmutableArray<string> Avatars { get; private set; } = [];
 
     /// <summary>グループ名を更新します。</summary>
     /// <param name="newName">新しいグループ名。</param>
     public void UpdateGroupName(string newName) => GroupName = newName;
+
     /// <summary>グループに含まれるアバター一覧を更新します。重複は除去されます。</summary>
     /// <param name="avatars">新しいアバターの識別子一覧。</param>
     public void UpdateAvatars(IEnumerable<string> avatars) => Avatars = avatars.Distinct().ToImmutableArray();

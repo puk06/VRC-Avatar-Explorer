@@ -26,11 +26,14 @@ public record CopyResult
 {
     /// <summary>コピーに成功したファイルの数を取得します。</summary>
     public int SuccessCount { get; init; }
+
     /// <summary>コピー対象となったファイルの総数を取得します。</summary>
     public int TotalCount { get; init; }
+
     /// <summary>コピーに失敗したファイルの情報一覧を取得します。</summary>
     public List<CopyFailure> Failures { get; init; } = [];
 }
+
 /// <summary>
 /// コピーに失敗した個々のファイルの情報を保持するレコードです。
 /// </summary>
@@ -38,8 +41,10 @@ public record CopyFailure
 {
     /// <summary>コピー元のファイルパスを取得します。</summary>
     public string SourcePath { get; init; } = string.Empty;
+
     /// <summary>コピー先のファイルパスを取得します。</summary>
     public string DestinationPath { get; init; } = string.Empty;
+
     /// <summary>失敗の原因となったエラーメッセージを取得します。</summary>
     public string ErrorMessage { get; init; } = string.Empty;
 }
@@ -51,8 +56,10 @@ public record ExtractResult
 {
     /// <summary>展開されたアイテムの親フォルダパスを取得します。未展開の場合は空文字列です。</summary>
     public string ItemParentFolder { get; set; } = string.Empty;
+
     /// <summary>リンクとしてそのまま追加された（展開されなかった）フォルダパス一覧を取得します。</summary>
     public List<string> FolderPaths { get; } = [];
+
     /// <summary>処理に失敗したパス名一覧を取得します。</summary>
     public List<string> ProcessingFailedPathNames { get; init; } = [];
     internal Lock SyncRoot { get; } = new();
@@ -65,14 +72,19 @@ public class ModifiedUnitypackagesResult
 {
     /// <summary>処理中にエラーが発生したかどうかを取得または設定します。</summary>
     public bool IsError { get; set; } = false;
+
     /// <summary>作成された（変更・統合後の）Unitypackageのパスを取得または設定します。失敗時は null です。</summary>
     public string? ModifiedUnitypackagePath { get; set; } = null;
+
     /// <summary>処理に成功した入力ファイル（Unitypackage）のパス一覧を取得します。</summary>
     public List<string> Success { get; } = [];
+
     /// <summary>処理に失敗した入力ファイル（Unitypackage）のパス一覧を取得します。</summary>
     public List<string> Failed { get; } = [];
+
     /// <summary>パッケージ内に C# スクリプト (.cs) が含まれているかどうかを取得または設定します。</summary>
     public bool ContainsScripts { get; set; }
+
     /// <summary>元のファイルと同一で変更が行われなかったかどうかを取得または設定します。</summary>
     public bool IsNotModified { get; set; } = false;
 }
@@ -84,8 +96,10 @@ public class ItemContentEntry
 {
     /// <summary>ファイルまたはフォルダの名前を取得または設定します。</summary>
     public string FileName { get; set; } = string.Empty;
+
     /// <summary>ファイルまたはフォルダのパスを取得または設定します。リモートの場合は URL を指定します。</summary>
     public string Path { get; set; } = string.Empty;
+
     /// <summary><see cref="Path"/> が URL（リモート）かどうかを取得または設定します。</summary>
     public bool IsUrl { get; set; } = false;
 }
@@ -98,6 +112,7 @@ public static class FileSystemService
     private const int BufferSize = 1024 * 1024;
 
     #region Safe Write
+
     /// <summary>
     /// 指定したテキストを一時ファイルに書き込んでから本来のファイルへ移動します。書き込み途中で失敗しても、既存のファイルが破損しません。
     /// </summary>
@@ -126,6 +141,7 @@ public static class FileSystemService
     #endregion
 
     #region Serialize / Deserialize
+
     /// <summary>
     /// 指定したオブジェクトを JSON にシリアライズし、指定したファイルパスに書き込みます。
     /// </summary>
@@ -148,6 +164,7 @@ public static class FileSystemService
             return Error.Failure(description: "Failed to serialize class.");
         }
     }
+
     /// <summary>
     /// 指定した JSON ファイルを読み込み、型 <typeparamref name="T"/> のオブジェクトにデシリアライズします。
     /// </summary>
@@ -174,6 +191,7 @@ public static class FileSystemService
     #endregion
 
     #region Unitypackage Modifier
+
     /// <summary>
     /// 指定した Unitypackage に含まれる pathname エントリ（アセットのインポートパス）の一覧を取得します。
     /// </summary>
@@ -403,6 +421,7 @@ public static class FileSystemService
 
         return saveFolderPath;
     }
+
     /// <summary>
     /// 一時フォルダ内に新しいユニークなフォルダを作成し、そのパスを返します。
     /// </summary>
@@ -524,6 +543,7 @@ public static class FileSystemService
     #endregion
 
     #region Unitypackage Creator
+
     /// <summary>
     /// 指定したフォルダの内容を Unitypackage にまとめ、同じフォルダに出力します。
     /// </summary>
@@ -1130,6 +1150,7 @@ public static class FileSystemService
     #endregion
 
     #region Copy
+
     /// <summary>
     /// ディレクトリを再帰的にコピーします。並列処理による高速化と、進捗報告のコールバックをサポートします。
     /// </summary>

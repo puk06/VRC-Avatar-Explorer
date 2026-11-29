@@ -13,9 +13,11 @@ public class BackupManager
     public event Action? OnBackupRestored;
 
     private readonly HashSet<string> BackupFiles = [];
+
     /// <summary>バックアップ対象のファイルを1件追加します。</summary>
     /// <param name="path">バックアップ対象とするファイルのパス。</param>
     public void AddTargetFile(string path) => BackupFiles.Add(path);
+
     /// <summary>バックアップ対象のファイルを複数追加します。</summary>
     /// <param name="paths">バックアップ対象とするファイルのパス一覧。</param>
     public void AddTargetFiles(string[] paths) => BackupFiles.UnionWith(paths);

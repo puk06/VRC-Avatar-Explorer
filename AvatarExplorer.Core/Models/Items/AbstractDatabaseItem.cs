@@ -9,6 +9,7 @@ namespace AvatarExplorer.Core.Models.Items;
 public abstract class AbstractDatabaseItem : IDatabaseItem
 {
 #pragma warning disable RCS1170
+
     /// <summary>このアイテムの一意のID（Guid文字列）です。インスタンス生成時に自動で割り当てられます。</summary>
     [JsonInclude] public string Id { get; private set; } = Guid.NewGuid().ToString();
 #pragma warning restore RCS1170
