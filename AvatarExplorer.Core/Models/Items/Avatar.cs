@@ -7,10 +7,13 @@ public enum AvatarType
 {
     /// <summary>未設定。</summary>
     None,
+
     /// <summary>通常のアイテム（アバター）。</summary>
     Item,
+
     /// <summary>共通素体グループ。</summary>
     CommonAvatar,
+
     /// <summary>仮アバター。</summary>
     TempAvatar
 }
@@ -22,8 +25,10 @@ public class Avatar : IIdentifiable
 {
     /// <summary>このアバターの種別（通常アイテム / 共通素体 / 仮アバター）です。</summary>
     public AvatarType Type { get; } = AvatarType.None;
+
     /// <summary>ラップされている元のオブジェクト（Item / CommonAvatar / TempAvatar）です。</summary>
     public IIdentifiable Item { get; }
+
     /// <summary>識別子に "avatar:" プレフィックスを付けるかどうかを示します。true の場合は付きません。</summary>
     public bool RawIdentifier { get; } // avatar:を付けるかどうかです
 

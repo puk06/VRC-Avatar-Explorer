@@ -18,8 +18,10 @@ public enum QueryType
 {
     /// <summary>カテゴリ一覧。</summary>
     Category,
+
     /// <summary>作者一覧。</summary>
     Author,
+
     /// <summary>アバター一覧（共通素体・仮アバターを含む）。</summary>
     Avatar
 }
@@ -73,6 +75,7 @@ public class ItemGroupService
             _ => []
         };
     }
+
     /// <summary>
     /// アバター一覧を取得します。<paramref name="includeCommonAvatar"/> で共通素体、<paramref name="includeTempAvatar"/> で仮アバターを含めるか指定できます。
     /// <paramref name="rawIdentifier"/> が false の場合は "avatar:" プレフィックス付きの識別子で返されます。
@@ -91,6 +94,7 @@ public class ItemGroupService
 
         return avatars.ConvertAll<IIdentifiable>(i => new Avatar(i, rawIdentifier));
     }
+
     /// <summary>全アイテムを作者名でグループ化し、作者一覧を取得します。各作者のアイテム数も含まれます。</summary>
     /// <returns>作者名とアイテム数を持つ <see cref="IIdentifiable"/> のリスト。</returns>
     public List<IIdentifiable> GetAuthors()
@@ -105,6 +109,7 @@ public class ItemGroupService
             .OrderBy(i => i.Name)
             .ToList<IIdentifiable>();
     }
+
     /// <summary>
     /// カテゴリ別のフォルダ一覧を取得します。組み込みカテゴリ、カスタムカテゴリ、およびオプションで「すべて」「非表示」カテゴリを含めることができます。
     /// </summary>
@@ -181,6 +186,7 @@ public class ItemGroupService
 
         return categories.ToList<IIdentifiable>();
     }
+
     /// <summary>
     /// 指定したアバター ID（通常アバター・共通素体・仮アバターのいずれも可）に対応するアイテム一覧を取得します。
     /// 共通素体グループの場合は、グループ内のアバターのいずれかに対応するアイテムも含まれます。
@@ -200,6 +206,7 @@ public class ItemGroupService
             })
             .ToList();
     }
+
     /// <summary>指定した作者が作成したアイテム一覧を取得します。</summary>
     /// <param name="author">作者名。</param>
     /// <returns>該当するアイテムのリスト。</returns>

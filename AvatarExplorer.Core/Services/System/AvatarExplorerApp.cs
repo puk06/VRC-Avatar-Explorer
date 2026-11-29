@@ -19,22 +19,30 @@ public sealed class AvatarExplorerApp
 
     /// <summary>アイテムの CRUD 操作を行うリポジトリ。</summary>
     public ItemRepository ItemRepository { get; } = new();
+
     /// <summary>共通素体グループの管理を行うリポジトリ。</summary>
     public CommonAvatarRepository CommonAvatarRepository { get; } = new();
+
     /// <summary>仮アバターの管理を行うリポジトリ。</summary>
     public TempAvatarRepository TempAvatarRepository { get; } = new();
+
     /// <summary>一括インポートプリセットの管理を行うリポジトリ。</summary>
     public BulkImportPresetRepository BulkImportPresetRepository { get; } = new();
+
     /// <summary>横断的な操作（検索・削除・インポート/エクスポートなど）を行うサービス。</summary>
     public ItemGroupService ItemGroupService { get; }
+
     /// <summary>ナビゲーション（選択状態の管理）を行うサービス。</summary>
     public ItemNavigationService ItemNavigationService { get; }
+
     /// <summary>設定の管理を行うリポジトリ。</summary>
     public RuntimeSettingsRepository RuntimeSettingsRepository { get; } = new();
+
     /// <summary>バリエーションのハッシュ管理を行うリポジトリ。</summary>
     public VariationHashRepository VariationHashRepository { get; } = new();
 
     // Aliases for easier access
+
     /// <summary>現在の設定 (<see cref="RuntimeSettingsRepository.Settings"/>) へのショートカット。</summary>
     public RuntimeSettings RuntimeSettings => RuntimeSettingsRepository.Settings;
 

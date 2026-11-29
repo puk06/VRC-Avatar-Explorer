@@ -10,6 +10,7 @@ namespace AvatarExplorer.Core.Models.Items;
 public class VariationHash(string itemId) : AbstractDatabaseItem, IIdentifiable
 {
 #pragma warning disable RCS1170
+
     /// <summary>このハッシュが対応するアイテムの識別子（Identifier）です。</summary>
     [JsonInclude] public string ItemId { get; private set; } = itemId;
 #pragma warning restore RCS1170

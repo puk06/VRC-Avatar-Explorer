@@ -14,12 +14,16 @@ public static class DatabaseMigrations
 {
     /// <summary>アイテムデータベースの現在のスキーマバージョン。</summary>
     public const int ItemVersion = 5;
+
     /// <summary>共通素体データベースの現在のスキーマバージョン。</summary>
     public const int CommonAvatarVersion = 1;
+
     /// <summary>一括インポートプリセットデータベースの現在のスキーマバージョン。</summary>
     public const int BulkImportPresetVersion = 1;
+
     /// <summary>ランタイム設定の現在のスキーマバージョン。</summary>
     public const int RuntimeSettingsVersion = 1;
+
     /// <summary>バリエーションハッシュの現在のスキーマバージョン。</summary>
     public const int VariationHashVersion = 1;
 

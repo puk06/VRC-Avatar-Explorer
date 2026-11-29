@@ -22,6 +22,7 @@ public class DatabaseManager<T>(string databaseFilePath)
     public string DatabaseFilePath { get; } = databaseFilePath;
 
     private List<T> _items = [];
+
     /// <summary>データベースに読み込まれている要素の読み取り専用リストを取得します。</summary>
     /// <summary>データベースに読み込まれているアイテムの読み取り専用リスト。</summary>
     public IReadOnlyList<T> Items => _items;

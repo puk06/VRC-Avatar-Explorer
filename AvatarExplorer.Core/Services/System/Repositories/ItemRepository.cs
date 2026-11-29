@@ -474,6 +474,7 @@ public class ItemRepository : RepositoryBase<Item>
         Save();
         InvokeUpdated();
     }
+
     /// <summary>指定したタグを全アイテムから削除します。</summary>
     /// <param name="tag">削除するタグ名。</param>
     public void RemoveTag(string tag)

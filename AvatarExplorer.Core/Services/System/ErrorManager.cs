@@ -14,8 +14,10 @@ public sealed class ErrorManager
 
     /// <summary>一般エラーが発生したときに発生するイベント。(メッセージ, 例外, タグ) が渡されます。</summary>
     public event Action<string, Exception?, string>? OnErrorOccured;
+
     /// <summary>内部エラーが発生したときに発生するイベント。(メッセージ, 例外, タグ) が渡されます。</summary>
     public event Action<string, Exception?, string>? OnInternalErrorOccured;
+
     /// <summary>エラーが記録されたときに発生するイベント。詳細な <see cref="ErrorContext"/> が渡されます。</summary>
     public event Action<ErrorContext>? OnErrorAdded;
 

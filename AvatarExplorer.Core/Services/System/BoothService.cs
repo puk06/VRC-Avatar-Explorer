@@ -17,6 +17,7 @@ namespace AvatarExplorer.Core.Services.System;
 public static class BoothService
 {
     private static DateTime _lastBoothApiGetTime;
+
     /// <summary>Booth API のクールダウン（前回取得から3秒以内）中かどうかを示す値。クールダウン中は <see langword="true"/> を返します。</summary>
     public static bool IsApiCooldownNow => _lastBoothApiGetTime.AddSeconds(3) > DateTime.Now;
 

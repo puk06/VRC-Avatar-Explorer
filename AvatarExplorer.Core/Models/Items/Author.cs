@@ -9,6 +9,7 @@ public class Author : IIdentifiable
 {
     /// <summary>作者名です。</summary>
     public string Name { get; set; } = string.Empty;
+
     /// <summary>この作者に属するアイテムの件数です。</summary>
     public int ItemCount { get; set; } = 0;
 
