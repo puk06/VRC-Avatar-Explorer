@@ -363,8 +363,6 @@ public class ItemNavigationService
         return searchResults
             .Where(i => folderPath == null || i.ParentFolderPath == folderPath)
             .NaturalSort(i => i.FileName)
-            .Select(f => itemFiles.FirstOrDefault(i => i.FilePath == f.FilePath))
-            .Where(f => f != null)
             .Cast<IIdentifiable>()
             .ToArray();
     }
