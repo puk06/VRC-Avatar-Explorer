@@ -361,20 +361,28 @@ public class ItemRepository : RepositoryBase<Item>
         var item = Get(id);
         if (item == null) return [];
 
+        return SearchItemFiles(EnumerateItemFiles(id), searchString);
+    }
+
+    /// <summary>列挙済みのアイテムファイルを検索文字列で絞り込みます。フィールド指定トークンは無視されます。</summary>
+    /// <param name="files">検索対象のアイテムファイル。</param>
+    /// <param name="searchString">ファイル名に対して部分一致（大文字小文字区別なし）で検索する文字列。</param>
+    /// <returns>条件に一致したアイテムファイルの配列。</returns>
+    public ItemFile[] SearchItemFiles(IEnumerable<ItemFile> files, string searchString)
+    {
         var query = SearchQueryParser.Parse(searchString);
-        var files = EnumerateItemFiles(id);
 
         return files
             .Where(f => query.Tokens.All(t => IsMatch(f.FileName, t)))
             .ToArray();
+    }
 
-        static bool IsMatch(string fileName, SearchQueryToken token)
-        {
-            if (token.Field != null) return false; // フィールド指定がある場合は無視する
-            var value = token.Value;
-            if (token.IsNegation) return !fileName.Contains(value, StringComparison.OrdinalIgnoreCase);
-            else return fileName.Contains(value, StringComparison.OrdinalIgnoreCase);
-        }
+    private static bool IsMatch(string fileName, SearchQueryToken token)
+    {
+        if (token.Field != null) return false; // フィールド指定がある場合は無視する
+        var value = token.Value;
+        if (token.IsNegation) return !fileName.Contains(value, StringComparison.OrdinalIgnoreCase);
+        else return fileName.Contains(value, StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>指定した画像ファイルからアイテムのサムネイルを更新します。</summary>
