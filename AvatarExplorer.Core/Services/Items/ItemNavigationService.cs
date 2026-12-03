@@ -188,7 +188,7 @@ public class ItemNavigationService
     {
         if (!TryParseState(state, out var prefix, out var value)) return [];
 
-        List<Item>? items = prefix switch
+        Item[]? items = prefix switch
         {
             AvatarPrefix => _items.GetItemsFromAvatar(value),
             AuthorPrefix => _items.GetItemsFromAuthor(value),
@@ -198,33 +198,36 @@ public class ItemNavigationService
         if (items == null) return [];
 
         var categolized = ItemRepository.CategorizeItems(items)
-        .Select(i =>
-        {
-            var category = ItemCategory.FromIdentifier(i.Key);
-            return new Folder(i.Key)
+            .Select(i =>
             {
-                Title = category.ToString(),
-                TitleLocalizable = category.IsLocalizable,
-                ItemCount = i.Value.Count
-            };
-        }).ToList<IIdentifiable>();
+                var category = ItemCategory.FromIdentifier(i.Key);
+                return new Folder(i.Key)
+                {
+                    Title = category.ToString(),
+                    TitleLocalizable = category.IsLocalizable,
+                    ItemCount = i.Value.Count
+                };
+            });
 
         // アバター選択時にアバターカテゴリを非表示にする設定が有効な場合、アバターカテゴリを除外する
         if (prefix == AvatarPrefix && AvatarExplorerApp.Instance.RuntimeSettings.HideAvatarCategoryWhenAvatarSelected)
         {
-            categolized.RemoveAll(f => f.Identifier == ItemCategory.Get(ItemType.Avatar).Identifier);
+            var avatarsCategory = ItemCategory.Get(ItemType.Avatar).Identifier;
+            categolized = categolized.Where(f => f.Identifier != avatarsCategory);
         }
 
         // Hidden
-        if (items.Any(i => i.IsHidden))
+        var hiddenItemCount = items.Count(i => i.IsHidden);
+        if (hiddenItemCount > 0)
         {
             var hiddenCategory = ItemCategory.Get(ItemType.Hidden);
-            categolized.Add(new Folder(hiddenCategory.Identifier)
-            {
-                Title = hiddenCategory.ToString(),
-                TitleLocalizable = hiddenCategory.IsLocalizable,
-                ItemCount = items.Count(i => i.IsHidden)
-            });
+            categolized = categolized
+                .Append(new Folder(hiddenCategory.Identifier)
+                {
+                    Title = hiddenCategory.ToString(),
+                    TitleLocalizable = hiddenCategory.IsLocalizable,
+                    ItemCount = hiddenItemCount
+                });
         }
 
         return categolized.ToArray();
@@ -288,16 +291,18 @@ public class ItemNavigationService
         var files = itemFiles.Where(i => i.ParentFolderPath == selectedFolderPath);
         var categolized = FileCategorizer.Categorize(files);
 
-        return categolized.Select(i =>
-        {
-            var localizationKey = i.Key.GetLocalizationKey();
-            return new Folder(GetPrefix(ExtensionPrefix, ((int)i.Key).ToString()))
+        return categolized
+            .Select(i =>
             {
-                Title = localizationKey ?? i.Key.ToString(),
-                TitleLocalizable = localizationKey != null,
-                ItemCount = i.Value.Count
-            };
-        }).ToArray<IIdentifiable>();
+                var localizationKey = i.Key.GetLocalizationKey();
+                return new Folder(GetPrefix(ExtensionPrefix, ((int)i.Key).ToString()))
+                {
+                    Title = localizationKey ?? i.Key.ToString(),
+                    TitleLocalizable = localizationKey != null,
+                    ItemCount = i.Value.Count
+                };
+            })
+            .ToArray<IIdentifiable>();
     }
     private IIdentifiable[] HandleExtension(string state)
     {
@@ -363,8 +368,7 @@ public class ItemNavigationService
         return searchResults
             .Where(i => folderPath == null || i.ParentFolderPath == folderPath)
             .NaturalSort(i => i.FileName)
-            .Cast<IIdentifiable>()
-            .ToArray();
+            .ToArray<IIdentifiable>();
     }
 
     private List<ItemFile> PopulatePathCache(string itemId)
