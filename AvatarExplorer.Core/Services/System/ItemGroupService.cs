@@ -192,29 +192,23 @@ public class ItemGroupService
     /// 共通素体グループの場合は、グループ内のアバターのいずれかに対応するアイテムも含まれます。
     /// </summary>
     /// <param name="id">対象のアバター識別子。</param>
-    /// <returns>対応するアイテムのリスト。</returns>
-    public List<Item> GetItemsFromAvatar(string id)
+    /// <returns>対応するアイテムの配列。</returns>
+    public Item[] GetItemsFromAvatar(string id)
     {
         var items = ItemRepository.GetAll();
         var commonAvatars = CommonAvatarRepository.GetAll();
 
         return items
-            .Where(i =>
-            {
-                var result = AvatarStatusResolver.Resolve(i, id, commonAvatars);
-                return result.IsSupportedOrCommon;
-            })
-            .ToList();
+            .Where(i => AvatarStatusResolver.Resolve(i, id, commonAvatars).IsSupportedOrCommon)
+            .ToArray();
     }
 
     /// <summary>指定した作者が作成したアイテム一覧を取得します。</summary>
     /// <param name="author">作者名。</param>
-    /// <returns>該当するアイテムのリスト。</returns>
-    public List<Item> GetItemsFromAuthor(string author)
+    /// <returns>該当するアイテムの配列。</returns>
+    public Item[] GetItemsFromAuthor(string author)
     {
-        return ItemRepository.GetAll()
-            .Where(i => i.Author == author)
-            .ToList();
+        return ItemRepository.GetAll().Where(i => i.Author == author).ToArray();
     }
 
     /// <summary>
