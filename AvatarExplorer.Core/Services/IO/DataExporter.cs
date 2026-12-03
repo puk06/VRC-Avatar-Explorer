@@ -38,6 +38,8 @@ internal static class DataExporter
             await using StreamWriter sw = new(filePath, false, Encoding.UTF8);
             await sw.WriteLineAsync("Id,Title,AuthorName,ImagePath,Category,Memo,SupportedAvatars,ImplementedAvatars,BoothId,ItemPath,Tags,SupportsAllAvatars");
 
+            var thumbnailFolderPath = SystemPath.ItemThumbnailsFolderPath;
+
             foreach (var item in exportContext.Items)
             {
                 var supportedAvatarNames = new List<string>();
@@ -61,7 +63,9 @@ internal static class DataExporter
                 var itemId = CsvUtils.EscapeCsv(item.Id);
                 var itemTitle = CsvUtils.EscapeCsv(item.Title);
                 var authorName = CsvUtils.EscapeCsv(item.Author);
-                var imagePath = CsvUtils.EscapeCsv(item.ThumbnailFileName);
+                var imagePath = CsvUtils.EscapeCsv(string.IsNullOrEmpty(item.ThumbnailFileName)
+                    ? string.Empty
+                    : Path.Combine(thumbnailFolderPath, item.ThumbnailFileName));
 
                 string categoryName;
                 if (item.Category.Type == ItemType.Custom) categoryName = item.Category.CustomCategory;
