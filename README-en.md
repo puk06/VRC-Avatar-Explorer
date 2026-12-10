@@ -42,6 +42,7 @@ This application supports automatic item retrieval from Booth, but it was develo
 2. Download the file for your operating system.
 3. On macOS (Apple Silicon), extract the ZIP, move `VRC-Avatar-Explorer.app` to Applications, and open it. The app includes .NET; no separate runtime installation is needed. It is ad-hoc signed, not notarized by Apple; macOS may require allowing it in System Settings → Privacy & Security after the first launch attempt.
 4. On Linux, run `AvatarExplorer` in the extracted folder.
+   - An AppImage (`.AppImage`) is also available. After downloading, grant execute permission with `chmod +x` before running. On systems without `libfuse2`, launch it with the `--appimage-extract-and-run` option (e.g. `./VRC-Avatar-Explorer_*-linux-x64.AppImage --appimage-extract-and-run`).
 5. On Windows, run the downloaded `setup` (`.exe`) and complete the installation.
 6. If Windows SmartScreen appears, select `More info` and then `Run anyway` to continue.
 

@@ -125,6 +125,109 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  build-appimage:
+    needs: create-release
+    runs-on: ${{ matrix.variant.runner }}
+    permissions:
+      contents: write
+    strategy:
+      matrix:
+        variant:
+          - arch: x86_64
+            runtime: linux-x64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runtime: linux-arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish Application
+        shell: bash
+        env:
+          # Passing context values through env prevents them from being
+          # expanded directly into the script (script injection).
+          RUNTIME: ${{ matrix.variant.runtime }}
+          PUBLISH_DIR: ${{ runner.temp }}/publish
+        run: |
+          dotnet publish "./AvatarExplorer.UI/AvatarExplorer.UI.csproj" -c Release -r "$RUNTIME" --self-contained true -p:PublishSingleFile=true -p:PublishReadyToRun=true -o "$PUBLISH_DIR"
+
+      - name: Build AppImage
+        shell: bash
+        env:
+          # Passing context values through env prevents them from being
+          # expanded directly into the script (script injection).
+          REF_NAME: ${{ github.ref_name }}
+          RUNTIME: ${{ matrix.variant.runtime }}
+          ARCH: ${{ matrix.variant.arch }}
+          PUBLISH_DIR: ${{ runner.temp }}/publish
+          APPDIR: ${{ runner.temp }}/AppDir
+          APPIMAGE_TOOL: ${{ runner.temp }}/appimagetool.AppImage
+        run: |
+          set -euo pipefail
+
+          APP_NAME="VRC-Avatar-Explorer"
+          VERSION="${REF_NAME#v}"
+          VERSION="${VERSION%-stable}"
+          OUTPUT_NAME="${APP_NAME}_${VERSION}-${RUNTIME}.AppImage"
+          ICON_NAME="com.github.puk06.vrc_avatar_explorer"
+
+          rm -rf "$APPDIR"
+          mkdir -p "$APPDIR/usr/bin"
+          mkdir -p "$APPDIR/usr/share/applications"
+          mkdir -p "$APPDIR/usr/share/icons/hicolor/128x128/apps"
+
+          # Bundle the whole publish output so sidecar files such as locales are available.
+          cp -a "$PUBLISH_DIR"/. "$APPDIR/usr/bin/"
+          install -m 755 .github/appimage/AppRun "$APPDIR/AppRun"
+          install -m 644 .github/appimage/${ICON_NAME}.desktop "$APPDIR/"
+          install -m 644 .github/appimage/${ICON_NAME}.desktop "$APPDIR/usr/share/applications/"
+          install -m 644 AvatarExplorer.UI/Assets/SoftwareIcon-128x128.png "$APPDIR/${ICON_NAME}.png"
+          install -m 644 AvatarExplorer.UI/Assets/SoftwareIcon-128x128.png "$APPDIR/usr/share/icons/hicolor/128x128/apps/${ICON_NAME}.png"
+
+          # Published native libraries are not group/other-readable by default.
+          # AppImages must be readable and executable by any user who runs them.
+          chmod -R a+rX "$APPDIR"
+
+          wget -q "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-${ARCH}.AppImage" -O "$APPIMAGE_TOOL"
+          chmod +x "$APPIMAGE_TOOL"
+          "$APPIMAGE_TOOL" --appimage-extract-and-run --no-appstream "$APPDIR" "$OUTPUT_NAME"
+
+          printf 'ASSET_PATH=%s\n' "$OUTPUT_NAME" >> "$GITHUB_ENV"
+
+      - name: Verify AppImage
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test -s "$ASSET_PATH"
+
+          cd "$RUNNER_TEMP"
+          rm -rf squashfs-root
+          "$GITHUB_WORKSPACE/$ASSET_PATH" --appimage-extract >/dev/null
+
+          test -x squashfs-root/AppRun
+          test -x squashfs-root/usr/bin/AvatarExplorer
+          test -s squashfs-root/usr/bin/locales/ja-JP.json
+          test -s squashfs-root/usr/share/icons/hicolor/128x128/apps/com.github.puk06.vrc_avatar_explorer.png
+
+          # Verify that the bundled .NET runtime and native SkiaSharp library can start.
+          AVATAREXPLORER_SKIA_SMOKE_TEST=1 ./squashfs-root/AppRun
+
+      - name: Upload Asset
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          files: ${{ env.ASSET_PATH }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   build-flatpak:
     needs: create-release
     runs-on: ${{ matrix.variant.runner }}
