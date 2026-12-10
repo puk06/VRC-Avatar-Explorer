@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=VRC-Avatar-Explorer
+Comment=Cross-Platform Asset Explorer For Avatar Modification
+Exec=AvatarExplorer
+Icon=com.github.puk06.vrc_avatar_explorer
+Categories=Utility;FileTools;
+Terminal=false

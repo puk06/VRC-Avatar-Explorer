@@ -42,6 +42,7 @@ Boothからの自動アイテム取得機能に対応していますが、本ア
 2. 使用しているOSに対応したファイルをダウンロードします。
 3. macOS（Apple Silicon）の場合は、ZIPを解凍し、`VRC-Avatar-Explorer.app` をアプリケーションフォルダに移動して開いてください。.NETは同梱されているため、別途インストールする必要はありません。アドホック署名済みですがAppleの公証は行っていないため、初回起動後に「システム設定」→「プライバシーとセキュリティ」で実行を許可する必要がある場合があります。
 4. Linuxの場合は、解凍したフォルダ内にある `AvatarExplorer` を実行してください。
+   - AppImage（`.AppImage`）も利用できます。ダウンロード後に `chmod +x` で実行権限を付与して起動してください。`libfuse2` が無い環境では `--appimage-extract-and-run` を付けて起動できます（例: `./VRC-Avatar-Explorer_*-linux-x64.AppImage --appimage-extract-and-run`）。
 5. Windowsの場合は、ダウンロードした `setup`（`.exe`）を実行してインストールしてください。
 6. WindowsでSmartScreenが表示された場合は、`詳細情報` → `実行` の順に選択して続行してください。
 
