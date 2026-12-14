@@ -28,5 +28,14 @@ public static class ProcessUtils
     /// 現在のプロセスの実行可能ファイルのフルパスを取得します。
     /// </summary>
     /// <returns>現在のプロセスのファイル名（フルパス）。取得できない場合は null。</returns>
-    public static string? GetCurrentProcessPath() => Environment.ProcessPath;
+    public static string? GetCurrentProcessPath()
+    {
+        if (OperatingSystem.IsLinux())
+        {
+            // AppImageは毎回tmpの一時フォルダにマウントされて実行されるので、GetEnvironmentVariable("APPIMAGE") で取得する必要がある。
+            return Environment.GetEnvironmentVariable("APPIMAGE") ?? Environment.ProcessPath;
+        }
+
+        return Environment.ProcessPath;
+    }
 }

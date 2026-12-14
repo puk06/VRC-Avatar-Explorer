@@ -378,13 +378,19 @@ public static class SchemeService
             var appsDir = GetLinuxApplicationsDirectory();
             Directory.CreateDirectory(appsDir);
 
+            var includeQuotes = processPath.Any(char.IsWhiteSpace);
+
+            // プロセスパスに空白が含まれる場合は.desktop ファイル内で囲むが、なければ囲まない。
+            if (includeQuotes)
+                processPath = $"\"{processPath}\"";
+
             var desktopPath = GetLinuxDesktopFilePath(protocol);
             var content = $"""
                 [Desktop Entry]
                 Type=Application
                 Name={AppName} ({protocol})
                 Comment={AppName} URI Handler
-                Exec="{processPath}" %u
+                Exec={processPath} %u
                 Terminal=false
                 NoDisplay=true
                 MimeType=x-scheme-handler/{protocol};
