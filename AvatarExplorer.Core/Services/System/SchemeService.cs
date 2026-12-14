@@ -380,7 +380,7 @@ public static class SchemeService
 
             var includeQuotes = processPath.Any(char.IsWhiteSpace);
 
-            // プロセスパスに空白が含まれる場合は.desktop ファイル内で囲むが、なければ囲まない。
+            // プロセスパスに空白が含まれる場合はExecのパスをダブルクオーテーションで囲むが、なければ囲まない。
             if (includeQuotes)
                 processPath = $"\"{processPath}\"";
 
