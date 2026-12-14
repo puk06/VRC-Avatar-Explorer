@@ -4,6 +4,7 @@ using AvatarExplorer.UI.Interfaces;
 using AvatarExplorer.UI.Localization;
 using AvatarExplorer.UI.Services;
 using AvatarExplorer.UI.Services.System;
+using AvatarExplorer.UI.Services.Utilities;
 using ReactiveUI;
 using ReactiveUI.SourceGenerators;
 
@@ -17,10 +18,12 @@ public partial class InitialSetupViewModel : ViewModelBase, IInitializable, IPos
     [Reactive] public partial int SelectedLanguage { get; set; }
     [Reactive] public partial string ItemsFolder { get; set; } = string.Empty;
 
+    public IReactiveCommand OpenItemsFolderCommand { get; }
     public IReactiveCommand CloseCommand { get; }
 
     public InitialSetupViewModel()
     {
+        OpenItemsFolderCommand = ReactiveCommand.CreateFromTask(OpenItemsFolder);
         CloseCommand = ReactiveCommand.CreateFromTask(Close);
 
         InitializableRegistry.Register(0, (IInitializable)this);
@@ -69,6 +72,14 @@ public partial class InitialSetupViewModel : ViewModelBase, IInitializable, IPos
         ItemsFolder = InstanceRepository.RuntimeSettings.DataRootDirectory;
 
         IsVisible = true;
+    }
+
+    private async Task OpenItemsFolder()
+    {
+        var folders = await StorageService.OpenFolderDialog(Localizer.Instance[Loc.Dialog.SelectFolderPath]);
+        if (folders == null || folders.Length == 0) return;
+
+        ItemsFolder = folders[0];
     }
 
     private async Task Close()

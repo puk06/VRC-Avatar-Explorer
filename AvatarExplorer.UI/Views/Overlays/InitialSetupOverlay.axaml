@@ -42,7 +42,7 @@
 
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="5">
                             <TextBox Grid.Column="0" Text="{Binding ItemsFolder}" IsReadOnly="True" VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
-                            <Button Classes="button" Grid.Column="1" Content="{Binding [Settings.ItemsFolder.Browse], Source={x:Static loc:Localizer.Instance}}" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold"/>
+                            <Button Classes="button" Grid.Column="1" Content="{Binding [Settings.ItemsFolder.Browse], Source={x:Static loc:Localizer.Instance}}" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" Command="{Binding OpenItemsFolderCommand}"/>
                         </Grid>
                     </StackPanel>
                 </StackPanel>
