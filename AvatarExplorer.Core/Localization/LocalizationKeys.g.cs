@@ -483,6 +483,12 @@ public static class Loc
                 public const string Descending = "Settings.SortDirection.Options.Descending";
             }
         }
+        public static class ReverseSearchResults
+        {
+            public const string Title = "Settings.ReverseSearchResults.Title";
+            public const string Description = "Settings.ReverseSearchResults.Description";
+            public const string Option = "Settings.ReverseSearchResults.Option";
+        }
         public static class ImplementedSort
         {
             public const string Title = "Settings.ImplementedSort.Title";

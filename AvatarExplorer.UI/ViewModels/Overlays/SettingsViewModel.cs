@@ -33,6 +33,7 @@ public partial class SettingsViewModel : ViewModelBase, IInitializable, IClosabl
     [Reactive] public partial SortDirection SelectedSortDirection { get; set; }
     [Reactive] public partial int SelectedImplementedSort { get; set; }
     [Reactive] public partial bool EnableSearchInFolder { get; set; }
+    [Reactive] public partial bool ReverseSearchResults { get; set; }
     [Reactive] public partial int SelectedTheme { get; set; }
     [Reactive] public partial bool RemoveBrackets { get; set; }
     [Reactive] public partial int NormalIconSize { get; set; }
@@ -174,6 +175,7 @@ public partial class SettingsViewModel : ViewModelBase, IInitializable, IClosabl
         SelectedSortDirection = preferences.SortDirection;
         SelectedImplementedSort = (int)preferences.ImplementedSort;
         EnableSearchInFolder = preferences.EnableSearchInFolder;
+        ReverseSearchResults = preferences.ReverseSearchResults;
         EnableButtonAnimation = preferences.EnableButtonAnimation;
         SelectedViewMode = (int)preferences.MainViewMode;
         SelectedGridItemSize = (int)preferences.GridItemSize;
@@ -492,6 +494,7 @@ public partial class SettingsViewModel : ViewModelBase, IInitializable, IClosabl
             MainViewMode = (MainItemViewMode)SelectedViewMode,
             GridItemSize = (GridItemSize)SelectedGridItemSize,
             EnableSearchInFolder = EnableSearchInFolder,
+            ReverseSearchResults = ReverseSearchResults,
             EnableButtonAnimation = EnableButtonAnimation,
             UiScale = MainWindowViewModel.ClampUiScale(InstanceRepository.MainWindow.UiScale)
         });
