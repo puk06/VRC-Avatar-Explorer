@@ -24,6 +24,7 @@ public record UserPreferences
     public ImplementedSort ImplementedSort { get; init; } = ImplementedSort.None;
     public MainItemViewMode MainViewMode { get; init; } = MainItemViewMode.List;
     public GridItemSize GridItemSize { get; init; } = GridItemSize.Medium;
+    public GridTagDisplayMode GridTagsDisplay { get; init; } = GridTagDisplayMode.OnHover;
     public bool EnableSearchInFolder { get; init; } = true;
     public bool ReverseSearchResults { get; init; } = false;
     public bool EnableButtonAnimation { get; init; } = true;

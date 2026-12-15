@@ -77,6 +77,10 @@
             <Setter Property="IsVisible" Value="True"/>
             <Setter Property="Opacity" Value="1"/>
         </Style>
+        <Style Selector="Grid.gridtagsoverlay.alwaysvisible.hastags">
+            <Setter Property="IsVisible" Value="True"/>
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
         <Style Selector="Border.gridtagscrim">
             <Setter Property="Background">
                 <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
@@ -195,7 +199,7 @@
                                     <TextBlock Text="{Binding [Main.DisplayOptions], Source={x:Static loc:Localizer.Instance}}" FontSize="14" FontWeight="Bold"/>
                                     <Separator Classes="separator"/>
 
-                                    <Grid IsSharedSizeScope="True" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10" MinWidth="250">
+                                    <Grid IsSharedSizeScope="True" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10" MinWidth="250">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" SharedSizeGroup="LabelColumn"/>
                                             <ColumnDefinition Width="Auto" SharedSizeGroup="ControlColumn"/>
@@ -238,8 +242,14 @@
                                             <ComboBoxItem Content="{Binding [Settings.GridItemSize.Options.Large], Source={x:Static loc:Localizer.Instance}}"/>
                                         </ComboBox>
 
-                                        <TextBlock Grid.Row="6" Grid.Column="0" Text="{Binding [Settings.UiScale.Title], Source={x:Static loc:Localizer.Instance}}" VerticalAlignment="Center" FontSize="12"/>
-                                        <Slider Grid.Row="6" Grid.Column="1" Value="{Binding UiScale, Source={x:Static vmmain:MainWindowViewModel.Instance}}" Minimum="0.5" Maximum="1.5" TickFrequency="0.1" IsSnapToTickEnabled="True" VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
+                                        <TextBlock Grid.Row="6" Grid.Column="0" Text="{Binding [Settings.GridTagsDisplay.Title], Source={x:Static loc:Localizer.Instance}}" VerticalAlignment="Center" FontSize="12"/>
+                                        <ComboBox Grid.Row="6" Grid.Column="1" SelectedIndex="{Binding MainGridTagsDisplay}" FontSize="12" Padding="8,4" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                                            <ComboBoxItem Content="{Binding [Settings.GridTagsDisplay.Options.OnHover], Source={x:Static loc:Localizer.Instance}}"/>
+                                            <ComboBoxItem Content="{Binding [Settings.GridTagsDisplay.Options.Always], Source={x:Static loc:Localizer.Instance}}"/>
+                                        </ComboBox>
+
+                                        <TextBlock Grid.Row="7" Grid.Column="0" Text="{Binding [Settings.UiScale.Title], Source={x:Static loc:Localizer.Instance}}" VerticalAlignment="Center" FontSize="12"/>
+                                        <Slider Grid.Row="7" Grid.Column="1" Value="{Binding UiScale, Source={x:Static vmmain:MainWindowViewModel.Instance}}" Minimum="0.5" Maximum="1.5" TickFrequency="0.1" IsSnapToTickEnabled="True" VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
                                     </Grid>
                                 </StackPanel>
                             </Flyout>
@@ -475,7 +485,7 @@
                                                                                 <Panel>
                                                                                     <Image Source="{Binding Thumbnail}" Width="{Binding $parent[views:MainView].GridItemImageSize}" Height="{Binding $parent[views:MainView].GridItemImageSize}" Stretch="UniformToFill" VerticalAlignment="Top" Loaded="OnItemImageLoaded" Unloaded="OnItemImageUnloaded"/>
 
-                                                                                    <Grid Classes="gridtagsoverlay" Classes.hastags="{Binding HasTags}" VerticalAlignment="Bottom" ClipToBounds="True" MinHeight="46">
+                                                                                    <Grid Classes="gridtagsoverlay" Classes.hastags="{Binding HasTags}" Classes.alwaysvisible="{Binding $parent[views:MainView].DataContext.MainGridTagsDisplay, Converter={StaticResource IntEqualsConverter}, ConverterParameter={x:Static common:GridTagDisplayMode.Always}}" VerticalAlignment="Bottom" ClipToBounds="True" MinHeight="46">
                                                                                         <Grid.Transitions>
                                                                                             <Transitions>
                                                                                                 <DoubleTransition Property="Opacity" Duration="0:0:0.15"/>

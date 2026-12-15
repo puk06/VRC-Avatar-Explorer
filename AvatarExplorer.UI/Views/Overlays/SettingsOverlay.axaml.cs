@@ -33,6 +33,7 @@ public partial class SettingsOverlay : ClosableViewBase
             RefreshComboBox(AntiAliasingComboBox);
             RefreshComboBox(ViewModeComboBox);
             RefreshComboBox(GridItemSizeComboBox);
+            RefreshComboBox(GridTagsDisplayComboBox);
             RefreshComboBox(UpdateChannelComboBox);
         });
     }

@@ -55,6 +55,7 @@ public partial class MainViewModel : ViewModelBase, IInitializable, IPostInitial
 
     [Reactive] public partial MainItemViewMode MainViewMode { get; set; } = MainItemViewMode.List;
     [Reactive] public partial int MainGridItemSize { get; set; } = (int)GridItemSize.Medium;
+    [Reactive] public partial int MainGridTagsDisplay { get; set; } = (int)GridTagDisplayMode.OnHover;
     [Reactive] public partial int MainSortOrder { get; set; } = (int)ItemSortOrder.UpdatedDate;
     [Reactive] public partial int MainSortDirection { get; set; } = (int)SortDirection.Descending;
     [Reactive] public partial int MainImplementedSort { get; set; } = (int)ImplementedSort.None;
@@ -176,6 +177,10 @@ public partial class MainViewModel : ViewModelBase, IInitializable, IPostInitial
             var previousSize = MainGridItemSize;
             MainGridItemSize = -1;
             MainGridItemSize = previousSize; // For localization of grid item size
+
+            var previousTagsDisplay = MainGridTagsDisplay;
+            MainGridTagsDisplay = -1;
+            MainGridTagsDisplay = previousTagsDisplay; // For localization of grid tags display
 
             _sortSkip.SkipNext(); // 最後にRefleshAllItems()が呼ばれるので、次のSortSettings()の更新は無視する
             UpdateSortSettings();
@@ -346,6 +351,9 @@ public partial class MainViewModel : ViewModelBase, IInitializable, IPostInitial
 
         MainGridItemSize = -1;
         MainGridItemSize = (int)UserPreferences.GridItemSize;
+
+        MainGridTagsDisplay = -1;
+        MainGridTagsDisplay = (int)UserPreferences.GridTagsDisplay;
     }
 
     /// <summary>起動時に表示するカテゴリタブをユーザー設定に合わせて選択します。</summary>
@@ -367,6 +375,7 @@ public partial class MainViewModel : ViewModelBase, IInitializable, IPostInitial
         {
             MainViewMode = MainViewMode,
             GridItemSize = (GridItemSize)MainGridItemSize,
+            GridTagsDisplay = (GridTagDisplayMode)MainGridTagsDisplay,
             SortOrder = (ItemSortOrder)MainSortOrder,
             SortDirection = (SortDirection)MainSortDirection,
             ImplementedSort = (ImplementedSort)MainImplementedSort,

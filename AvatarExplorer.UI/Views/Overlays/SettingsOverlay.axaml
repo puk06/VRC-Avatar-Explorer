@@ -233,6 +233,20 @@
 
                                     <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                                         <Grid Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="5">
+                                            <TextBlock Classes="settingslabel title" Grid.Row="0" Text="{Binding [Settings.GridTagsDisplay.Title], Source={x:Static loc:Localizer.Instance}}"/>
+                                            <TextBlock Classes="settingslabel description" Grid.Row="1" Text="{Binding [Settings.GridTagsDisplay.Description], Source={x:Static loc:Localizer.Instance}}"/>
+                                        </Grid>
+
+                                        <Grid Grid.Column="1" ColumnDefinitions="*,2.5*" ColumnSpacing="5">
+                                            <ComboBox Name="GridTagsDisplayComboBox" Grid.Column="1" SelectedIndex="{Binding SelectedGridTagsDisplay}" VerticalAlignment="Center" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                                                <ComboBoxItem Content="{Binding [Settings.GridTagsDisplay.Options.OnHover], Source={x:Static loc:Localizer.Instance}}"/>
+                                                <ComboBoxItem Content="{Binding [Settings.GridTagsDisplay.Options.Always], Source={x:Static loc:Localizer.Instance}}"/>
+                                            </ComboBox>
+                                        </Grid>
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                        <Grid Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="5">
                                             <TextBlock Classes="settingslabel title" Grid.Row="0" Text="{Binding [Settings.ItemsPerPage.Title], Source={x:Static loc:Localizer.Instance}}"/>
                                             <TextBlock Classes="settingslabel description" Grid.Row="1" Text="{Binding [Settings.ItemsPerPage.Description], Source={x:Static loc:Localizer.Instance}}"/>
                                         </Grid>

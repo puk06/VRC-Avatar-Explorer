@@ -16,6 +16,7 @@
     <Application.Resources>
         <ResourceDictionary>
             <converters:EnumToBoolConverter x:Key="EnumToBoolConverter"/>
+            <converters:IntEqualsConverter x:Key="IntEqualsConverter"/>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
                     <!-- 画面全体や通常パネルの背景 -->
