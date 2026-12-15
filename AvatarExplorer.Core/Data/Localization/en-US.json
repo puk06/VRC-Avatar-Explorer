@@ -505,6 +505,8 @@
     "AdvancedSearch.IncludeHidden": "Include Hidden Items",
     "AdvancedSearch.ToggleNegation": "Toggle Exclusion",
     "AdvancedSearch.Remove": "Remove",
+    "AdvancedSearch.SearchAgain": "Search Again",
+    "AdvancedSearch.Clear": "Clear",
 
     "BulkImport.Hint": "Add items or files from their right-click menu, or by dragging and dropping items.",
     "BulkImport.Import": "Bulk Import",

@@ -17,7 +17,7 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10" VerticalAlignment="Stretch" Margin="6,0,0,0">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10" VerticalAlignment="Stretch" Margin="6,0,0,0">
         <StackPanel Spacing="3" Margin="10,0">
             <TextBlock Text="{Binding [SidePanel.AdvancedSearch], Source={x:Static loc:Localizer.Instance}}" FontSize="20" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="{DynamicResource Text.Primary}"/>
             <TextBlock Text="{Binding [AdvancedSearch.NegationHint], Source={x:Static loc:Localizer.Instance}}" FontSize="12" Opacity="0.75" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="{DynamicResource Text.Secondary}"/>
@@ -139,5 +139,10 @@
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,10,10">
+            <Button Grid.Column="0" Classes="accent" Content="{Binding [AdvancedSearch.SearchAgain], Source={x:Static loc:Localizer.Instance}}" Command="{Binding SearchCommand}" FontSize="16" FontWeight="Bold" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch"/>
+            <Button Grid.Column="1" Content="{Binding [AdvancedSearch.Clear], Source={x:Static loc:Localizer.Instance}}" Command="{Binding ClearCommand}" FontSize="16" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch"/>
+        </Grid>
     </Grid>
 </UserControl>

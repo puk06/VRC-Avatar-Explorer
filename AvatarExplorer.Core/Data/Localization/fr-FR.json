@@ -505,6 +505,8 @@
     "AdvancedSearch.IncludeHidden": "Inclure les éléments masqués",
     "AdvancedSearch.ToggleNegation": "Basculer l'exclusion",
     "AdvancedSearch.Remove": "Supprimer",
+    "AdvancedSearch.SearchAgain": "Rechercher à nouveau",
+    "AdvancedSearch.Clear": "Effacer",
 
     "BulkImport.Hint": "Ajoutez des éléments ou des fichiers depuis leur menu contextuel ou en glissant-déposant des éléments.",
     "BulkImport.Import": "Importation en masse",

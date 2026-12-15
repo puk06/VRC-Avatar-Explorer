@@ -505,6 +505,8 @@
     "AdvancedSearch.IncludeHidden": "包含隐藏项目",
     "AdvancedSearch.ToggleNegation": "切换排除",
     "AdvancedSearch.Remove": "删除",
+    "AdvancedSearch.SearchAgain": "重新搜索",
+    "AdvancedSearch.Clear": "清除",
 
     "BulkImport.Hint": "可通过项目或文件的右键菜单，或拖放项目来添加。",
     "BulkImport.Import": "批量导入",
