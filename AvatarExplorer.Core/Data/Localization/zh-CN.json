@@ -219,7 +219,6 @@
     "Success.RenameCustomCategory": "自定义分类重命名成功",
     "Success.ClipboardSet": "已复制到剪贴板",
     "Success.FetchItemThumbnail": "项目缩略图更新完成",
-    "Success.FetchItemInfo": "已获取项目信息",
     "Success.ItemFileAdd": "项目文件添加完成",
     "Success.ItemFolderAdd": "项目文件夹添加完成",
     "Success.FetchAllItemThumbnails": "批量获取缩略图完成（成功 {0} 个）",

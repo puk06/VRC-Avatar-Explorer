@@ -218,7 +218,6 @@
     "Success.RenameCustomCategory": "カスタムカテゴリの名前を変更しました",
     "Success.ClipboardSet": "クリップボードにコピーしました",
     "Success.FetchItemThumbnail": "アイテムサムネイルの更新が完了しました",
-    "Success.FetchItemInfo": "アイテム情報を取得しました",
     "Success.ItemFileAdd": "アイテムファイルの追加が完了しました",
     "Success.ItemFolderAdd": "アイテムフォルダーの追加が完了しました",
     "Success.FetchAllItemThumbnails": "サムネイル一括取得が完了しました ({0}件成功)",
