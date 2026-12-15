@@ -554,6 +554,16 @@ public static class Loc
                 public const string Large = "Settings.GridItemSize.Options.Large";
             }
         }
+        public static class GridTagsDisplay
+        {
+            public const string Title = "Settings.GridTagsDisplay.Title";
+            public const string Description = "Settings.GridTagsDisplay.Description";
+            public static class Options
+            {
+                public const string OnHover = "Settings.GridTagsDisplay.Options.OnHover";
+                public const string Always = "Settings.GridTagsDisplay.Options.Always";
+            }
+        }
         public static class EnableHoverIcon
         {
             public const string Title = "Settings.EnableHoverIcon.Title";

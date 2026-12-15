@@ -43,6 +43,7 @@ public partial class SettingsViewModel : ViewModelBase, IInitializable, IClosabl
     [Reactive] public partial string ItemsPerPage { get; set; } = string.Empty;
     [Reactive] public partial int SelectedViewMode { get; set; }
     [Reactive] public partial int SelectedGridItemSize { get; set; }
+    [Reactive] public partial int SelectedGridTagsDisplay { get; set; }
     [Reactive] public partial bool AutoChangeUnitypackagePath { get; set; }
     [Reactive] public partial bool RemoveOriginal { get; set; }
     [Reactive] public partial bool ExtractNestedArchives { get; set; }
@@ -183,6 +184,7 @@ public partial class SettingsViewModel : ViewModelBase, IInitializable, IClosabl
         EnableButtonAnimation = preferences.EnableButtonAnimation;
         SelectedViewMode = (int)preferences.MainViewMode;
         SelectedGridItemSize = (int)preferences.GridItemSize;
+        SelectedGridTagsDisplay = (int)preferences.GridTagsDisplay;
 
         UpdateSchemeStatus();
 
@@ -499,6 +501,7 @@ public partial class SettingsViewModel : ViewModelBase, IInitializable, IClosabl
             ImplementedSort = (ImplementedSort)SelectedImplementedSort,
             MainViewMode = (MainItemViewMode)SelectedViewMode,
             GridItemSize = (GridItemSize)SelectedGridItemSize,
+            GridTagsDisplay = (GridTagDisplayMode)SelectedGridTagsDisplay,
             EnableSearchInFolder = EnableSearchInFolder,
             ReverseSearchResults = ReverseSearchResults,
             EnableButtonAnimation = EnableButtonAnimation,
