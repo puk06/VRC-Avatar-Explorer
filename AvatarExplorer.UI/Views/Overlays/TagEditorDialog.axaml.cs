@@ -1,9 +1,8 @@
-using Avalonia.Controls;
 using AvatarExplorer.UI.Services;
 
 namespace AvatarExplorer.UI.Views.Overlays;
 
-public partial class TagEditorDialog : UserControl
+public partial class TagEditorDialog : ClosableViewBase
 {
     public TagEditorDialog()
     {

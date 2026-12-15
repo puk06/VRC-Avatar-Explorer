@@ -9,6 +9,7 @@ using AvatarExplorer.Core.Services.Network;
 using AvatarExplorer.Core.Services.System;
 using AvatarExplorer.Core.Services.Updates;
 using AvatarExplorer.Core.Utils;
+using AvatarExplorer.UI.Interfaces;
 using AvatarExplorer.UI.Localization;
 using AvatarExplorer.UI.Services.System;
 using AvatarExplorer.UI.Services.Utilities;
@@ -17,7 +18,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class UpdateDialogViewModel : ViewModelBase
+public partial class UpdateDialogViewModel : ViewModelBase, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
 
@@ -198,4 +199,6 @@ public partial class UpdateDialogViewModel : ViewModelBase
 
         return targetPath;
     }
+
+    public void OnCloseRequested() => OnLater();
 }

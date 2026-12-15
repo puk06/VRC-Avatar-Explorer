@@ -3,13 +3,14 @@ using Avalonia.Threading;
 using AvatarExplorer.Core.Data.Paths;
 using AvatarExplorer.Core.Models.Common;
 using AvatarExplorer.Core.Services.System;
+using AvatarExplorer.UI.Interfaces;
 using AvatarExplorer.UI.Services.Utilities;
 using ReactiveUI;
 using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class ErrorLogViewModel : ViewModelBase
+public partial class ErrorLogViewModel : ViewModelBase, IClosableViewModel
 {
     public ObservableCollection<ErrorContext> ErrorContexts { get; } = [];
     [Reactive] public partial bool IsVisible { get; set; }
@@ -32,4 +33,6 @@ public partial class ErrorLogViewModel : ViewModelBase
     public void Open() => IsVisible = true;
     public void Close() => IsVisible = false;
     public static Task OpenLogFolder() => LauncherService.OpenFolder(SystemPath.LogsFolderPath);
+
+    public void OnCloseRequested() => Close();
 }

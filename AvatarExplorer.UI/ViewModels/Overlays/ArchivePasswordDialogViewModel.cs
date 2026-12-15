@@ -1,12 +1,13 @@
 using AvatarExplorer.Core.Localization;
 using AvatarExplorer.Core.Models.External;
+using AvatarExplorer.UI.Interfaces;
 using AvatarExplorer.UI.Localization;
 using ReactiveUI;
 using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class ArchivePasswordDialogViewModel : ViewModelBase
+public partial class ArchivePasswordDialogViewModel : ViewModelBase, IClosableViewModel
 {
     public string FileName { get; set; } = string.Empty;
     public int CurrentAttempt { get; set; } = 0;
@@ -41,4 +42,6 @@ public partial class ArchivePasswordDialogViewModel : ViewModelBase
 
     public void Confirm() => _tcs.SetResult(Password);
     public void Cancel() => _tcs.SetResult(null);
+
+    public void OnCloseRequested() => Cancel(); // Escはキャンセル扱いにする
 }

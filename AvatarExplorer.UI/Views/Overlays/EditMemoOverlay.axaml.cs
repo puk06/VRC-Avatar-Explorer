@@ -1,9 +1,8 @@
-using Avalonia.Controls;
 using AvatarExplorer.UI.Services;
 
 namespace AvatarExplorer.UI.Views.Overlays;
 
-public partial class EditMemoOverlay : UserControl
+public partial class EditMemoOverlay : ClosableViewBase
 {
     public EditMemoOverlay()
     {

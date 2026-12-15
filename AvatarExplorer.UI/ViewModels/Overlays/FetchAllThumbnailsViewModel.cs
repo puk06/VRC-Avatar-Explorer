@@ -2,6 +2,7 @@ using Avalonia.Controls.Notifications;
 using AvatarExplorer.Core.Extensions;
 using AvatarExplorer.Core.Localization;
 using AvatarExplorer.Core.Services.System;
+using AvatarExplorer.UI.Interfaces;
 using AvatarExplorer.UI.Localization;
 using AvatarExplorer.UI.Services;
 using AvatarExplorer.UI.Services.System;
@@ -10,7 +11,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class FetchAllThumbnailsViewModel : ViewModelBase
+public partial class FetchAllThumbnailsViewModel : ViewModelBase, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
     [Reactive] public partial string Status { get; set; } = string.Empty;
@@ -41,9 +42,9 @@ public partial class FetchAllThumbnailsViewModel : ViewModelBase
         IsVisible = true;
     }
 
-    private void Close()
+    public void Close()
     {
-        if (_isRunning) return;
+        if (_isRunning) Cancel();
         IsVisible = false;
     }
 
@@ -202,4 +203,6 @@ public partial class FetchAllThumbnailsViewModel : ViewModelBase
         IsCancelable = false;
         Status = Localizer.Instance[Loc.FetchAllThumbnails.Status.Cancelling];
     }
+
+    public void OnCloseRequested() => Close();
 }

@@ -1,9 +1,8 @@
-using Avalonia.Controls;
 using AvatarExplorer.UI.Services;
 
 namespace AvatarExplorer.UI.Views.Overlays;
 
-public partial class ErrorLogOverlay : UserControl
+public partial class ErrorLogOverlay : ClosableViewBase
 {
     public ErrorLogOverlay()
     {

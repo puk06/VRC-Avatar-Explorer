@@ -1,4 +1,5 @@
 using AvatarExplorer.Core.Localization;
+using AvatarExplorer.UI.Interfaces;
 using AvatarExplorer.UI.Localization;
 using ReactiveUI;
 using ReactiveUI.SourceGenerators;
@@ -8,7 +9,7 @@ namespace AvatarExplorer.UI.ViewModels.Overlays;
 /// <summary>
 /// 対応アバターが未設定のアイテムを、全アバター対応または未対応として一括設定するダイアログの ViewModel です。
 /// </summary>
-public partial class SupportedAvatarBulkEditViewModel : ViewModelBase
+public partial class SupportedAvatarBulkEditViewModel : ViewModelBase, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
     [Reactive] public partial string AffectedItemsText { get; set; } = string.Empty;
@@ -48,4 +49,6 @@ public partial class SupportedAvatarBulkEditViewModel : ViewModelBase
         IsVisible = false;
         _tcs.TrySetResult(supportsAllAvatars);
     }
+
+    public void OnCloseRequested() => Complete(null);
 }

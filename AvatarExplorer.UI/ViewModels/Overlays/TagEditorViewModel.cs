@@ -9,7 +9,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class TagEditorViewModel : ViewModelBase, IInitializable
+public partial class TagEditorViewModel : ViewModelBase, IInitializable, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
     [Reactive] public partial IEnumerable<string> ExistTags { get; set; } = [];
@@ -151,4 +151,6 @@ public partial class TagEditorViewModel : ViewModelBase, IInitializable
         SelectedTagIndex = -1;
         IsVisible = false;
     }
+
+    public void OnCloseRequested() => Close();
 }

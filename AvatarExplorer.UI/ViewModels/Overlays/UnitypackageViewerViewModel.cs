@@ -13,7 +13,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class UnitypackageViewerViewModel : ViewModelBase, IInitializable
+public partial class UnitypackageViewerViewModel : ViewModelBase, IInitializable, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
 
@@ -170,4 +170,6 @@ public partial class UnitypackageViewerViewModel : ViewModelBase, IInitializable
     {
         IsVisible = false;
     }
+
+    public void OnCloseRequested() => Close();
 }

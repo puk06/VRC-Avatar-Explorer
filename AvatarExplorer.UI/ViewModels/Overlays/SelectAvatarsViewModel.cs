@@ -10,14 +10,13 @@ using AvatarExplorer.UI.Localization;
 using AvatarExplorer.UI.Services;
 using AvatarExplorer.UI.Services.Sort;
 using AvatarExplorer.UI.Services.System;
-using AvatarExplorer.UI.Services.ViewControl;
 using AvatarExplorer.UI.ViewModels.Component;
 using ReactiveUI;
 using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class SelectAvatarsViewModel : ViewModelBase, IInitializable
+public partial class SelectAvatarsViewModel : ViewModelBase, IInitializable, IClosableViewModel
 {
     [Reactive] public partial string Title { get; set; } = string.Empty;
     [Reactive] public partial bool AllowTempAvatarCreation { get; set; } = false;
@@ -196,4 +195,5 @@ public partial class SelectAvatarsViewModel : ViewModelBase, IInitializable
         );
     }
     private void Close() => _tcs.SetResult(null);
+    public void OnCloseRequested() => Close();
 }

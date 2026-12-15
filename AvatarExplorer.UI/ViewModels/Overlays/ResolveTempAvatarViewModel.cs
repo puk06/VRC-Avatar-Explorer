@@ -13,7 +13,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class ResolveTempAvatarViewModel : ViewModelBase, IInitializable
+public partial class ResolveTempAvatarViewModel : ViewModelBase, IInitializable, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
     [Reactive] public partial string SearchText { get; set; } = string.Empty;
@@ -47,6 +47,7 @@ public partial class ResolveTempAvatarViewModel : ViewModelBase, IInitializable
         IsVisible = true;
     }
     private void Close() => IsVisible = false;
+    public void OnCloseRequested() => Close();
 
     private void RefreshAvatars()
     {

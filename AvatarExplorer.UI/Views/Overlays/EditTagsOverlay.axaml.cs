@@ -5,7 +5,7 @@ using AvatarExplorer.UI.ViewModels.Overlays;
 
 namespace AvatarExplorer.UI.Views.Overlays;
 
-public partial class EditTagsOverlay : UserControl
+public partial class EditTagsOverlay : ClosableViewBase
 {
     public EditTagsOverlay()
     {

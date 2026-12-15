@@ -9,6 +9,7 @@ using AvatarExplorer.Core.Models.Items;
 using AvatarExplorer.Core.Services.IO;
 using AvatarExplorer.Core.Services.System;
 using AvatarExplorer.Core.Utils;
+using AvatarExplorer.UI.Interfaces;
 using AvatarExplorer.UI.Localization;
 using AvatarExplorer.UI.Models.System;
 using AvatarExplorer.UI.Services;
@@ -22,7 +23,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class ItemEditorViewModel : ViewModelBase
+public partial class ItemEditorViewModel : ViewModelBase, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; } = false;
     public string? Identifier { get; set; } = null;
@@ -247,6 +248,7 @@ public partial class ItemEditorViewModel : ViewModelBase
         ResetFields();
         IsVisible = false;
     }
+    public void OnCloseRequested() => Close();
 
     public int GetCategoryIndex(ItemCategory category)
     {

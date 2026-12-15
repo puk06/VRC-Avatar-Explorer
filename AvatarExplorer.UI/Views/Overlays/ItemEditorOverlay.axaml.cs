@@ -1,11 +1,10 @@
-using Avalonia.Controls;
 using Avalonia.Input;
 using AvatarExplorer.UI.Services;
 using AvatarExplorer.UI.ViewModels.Overlays;
 
 namespace AvatarExplorer.UI.Views.Overlays;
 
-public partial class ItemEditorOverlay : UserControl
+public partial class ItemEditorOverlay : ClosableViewBase
 {
     public ItemEditorOverlay()
     {

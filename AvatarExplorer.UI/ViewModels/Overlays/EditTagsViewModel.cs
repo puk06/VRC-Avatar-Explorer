@@ -9,7 +9,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class EditTagsViewModel : ViewModelBase, IInitializable
+public partial class EditTagsViewModel : ViewModelBase, IInitializable, IClosableViewModel
 {
     [Reactive] public partial ObservableCollection<string> Tags { get; set; } = [];
     private TaskCompletionSource<string[]?> _tcs = new();
@@ -98,4 +98,6 @@ public partial class EditTagsViewModel : ViewModelBase, IInitializable
     public void Confirm() => _tcs.SetResult(Tags.ToArray());
     public void Cancel() => _tcs.SetResult(null);
     public void ClearNewTagField() => NewTag = string.Empty;
+
+    public void OnCloseRequested() => Cancel(); // Escはキャンセル扱いにする
 }

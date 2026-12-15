@@ -1,9 +1,10 @@
+using AvatarExplorer.UI.Interfaces;
 using ReactiveUI;
 using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class TextDialogViewModel : ViewModelBase
+public partial class TextDialogViewModel : ViewModelBase, IClosableViewModel
 {
     [Reactive] public partial string Title { get; set; } = string.Empty;
     [Reactive] public partial string Content { get; set; } = string.Empty;
@@ -29,4 +30,6 @@ public partial class TextDialogViewModel : ViewModelBase
 
     private void Confirm() => _tcs.SetResult(Content);
     private void Cancel() => _tcs.SetResult(null);
+
+    public void OnCloseRequested() => Cancel();
 }

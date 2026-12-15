@@ -7,7 +7,7 @@ using AvatarExplorer.UI.Services;
 
 namespace AvatarExplorer.UI.Views.Overlays;
 
-public partial class ResolveTempAvatarOverlay : UserControl
+public partial class ResolveTempAvatarOverlay : ClosableViewBase
 {
     public ResolveTempAvatarOverlay()
     {
