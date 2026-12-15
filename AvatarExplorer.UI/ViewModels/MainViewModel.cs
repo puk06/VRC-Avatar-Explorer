@@ -58,6 +58,7 @@ public partial class MainViewModel : ViewModelBase, IInitializable, IPostInitial
     [Reactive] public partial int MainSortOrder { get; set; } = (int)ItemSortOrder.UpdatedDate;
     [Reactive] public partial int MainSortDirection { get; set; } = (int)SortDirection.Descending;
     [Reactive] public partial int MainImplementedSort { get; set; } = (int)ImplementedSort.None;
+    [Reactive] public partial bool MainReverseSearchResults { get; set; }
 
     [Reactive] public partial PanelPageInfo LeftPageInfo { get; set; } = new();
     [Reactive] public partial PanelPageInfo RightPageInfo { get; set; } = new();
@@ -233,7 +234,8 @@ public partial class MainViewModel : ViewModelBase, IInitializable, IPostInitial
             .Merge(
                 this.WhenAnyValue(x => x.MainSortOrder),
                 this.WhenAnyValue(x => x.MainSortDirection),
-                this.WhenAnyValue(x => x.MainImplementedSort)
+                this.WhenAnyValue(x => x.MainImplementedSort),
+                this.WhenAnyValue(x => x.MainReverseSearchResults).Select(reverse => reverse ? 1 : 0)
             )
             .Throttle(TimeSpan.FromMilliseconds(100))
             .Skip(1)
@@ -334,6 +336,8 @@ public partial class MainViewModel : ViewModelBase, IInitializable, IPostInitial
 
         MainImplementedSort = -1;
         MainImplementedSort = (int)UserPreferences.ImplementedSort;
+
+        MainReverseSearchResults = UserPreferences.ReverseSearchResults;
     }
 
     private void UpdateViewSettings()
@@ -366,6 +370,7 @@ public partial class MainViewModel : ViewModelBase, IInitializable, IPostInitial
             SortOrder = (ItemSortOrder)MainSortOrder,
             SortDirection = (SortDirection)MainSortDirection,
             ImplementedSort = (ImplementedSort)MainImplementedSort,
+            ReverseSearchResults = MainReverseSearchResults,
             UiScale = MainWindowViewModel.ClampUiScale(InstanceRepository.MainWindow.UiScale)
         };
 
@@ -404,21 +409,17 @@ public partial class MainViewModel : ViewModelBase, IInitializable, IPostInitial
         var isFolderSearchEnabled = UserPreferences.EnableSearchInFolder && _itemNavigationService.GetCurrentItemId() != null;
         var isAnimated = UserPreferences.EnableButtonAnimation;
 
-        if (isFolderSearchEnabled)
-        {
-            DisposeItemViewModels(_allMainItems);
-            _allMainItems = _itemNavigationService.SearchFilesForCurrentItem(searchQuery)
-                .Select(i => CreateItemViewModel(i, isAnimated))
-                .ToList();
-        }
-        else
-        {
-            DisposeItemViewModels(_allMainItems);
-            _allMainItems = _searchManager
-                .SearchItems(searchQuery)
-                .Select(i => CreateItemViewModel(i, isAnimated))
-                .ToList();
-        }
+        IEnumerable<IIdentifiable> results = isFolderSearchEnabled
+            ? _itemNavigationService.SearchFilesForCurrentItem(searchQuery)
+            : _searchManager.SearchItems(searchQuery);
+
+        if (MainReverseSearchResults)
+            results = results.Reverse();
+
+        DisposeItemViewModels(_allMainItems);
+        _allMainItems = results
+            .Select(i => CreateItemViewModel(i, isAnimated))
+            .ToList();
 
         RightPageInfo.TotalItems = _allMainItems.Count;
 
