@@ -32,7 +32,28 @@ public class ItemRepository : RepositoryBase<Item>
 
         Db.Load();
         Db.MigrationVersion = DatabaseMigrations.ItemVersion;
+        if (NormalizeStoredItemPaths()) Db.Save();
         InvokeUpdated();
+    }
+
+    /// <summary>
+    /// データベース内のアイテムパスを OS 非依存の保存形式に正規化します。
+    /// 変更が必要なアイテムが存在する場合のみ true を返します。
+    /// </summary>
+    private bool NormalizeStoredItemPaths()
+    {
+        var changed = false;
+
+        foreach (var item in Db.Items)
+        {
+            var normalizedPath = ItemUtils.NormalizeStoredPath(item.ItemPath);
+            if (normalizedPath == item.ItemPath) continue;
+
+            item.UpdateItemPath(normalizedPath);
+            changed = true;
+        }
+
+        return changed;
     }
 
     /// <summary>対応アバターが未設定のアイテム数を取得します。</summary>

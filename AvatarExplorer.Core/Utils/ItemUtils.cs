@@ -58,7 +58,12 @@ public static partial class ItemUtils
         if (string.IsNullOrEmpty(rootDirectory)) return itemPath;
 
         if (itemPath.StartsWith(RootFolderPrefix))
-            return Path.Join(rootDirectory, itemPath.AsSpan(RootFolderPrefix.Length));
+        {
+            var relativePath = itemPath[RootFolderPrefix.Length..];
+            relativePath = PathUtils.FixDirectorySeparatorChar(relativePath, Path.DirectorySeparatorChar)
+                .TrimStart(Path.DirectorySeparatorChar);
+            return Path.Join(rootDirectory, relativePath);
+        }
 
         return itemPath;
     }
@@ -76,6 +81,20 @@ public static partial class ItemUtils
 
         if (!itemPath.StartsWith(rootDirectory)) return itemPath;
 
-        return RootFolderPrefix + Path.DirectorySeparatorChar + Path.GetRelativePath(rootDirectory, itemPath);
+        var relativePath = PathUtils.FixDirectorySeparatorChar(Path.GetRelativePath(rootDirectory, itemPath), '/');
+        return $"{RootFolderPrefix}/{relativePath}";
+    }
+
+    /// <summary>
+    /// 保存用のアイテムパスを、OS に依存しない正規形式（&lt;root&gt;/...）に変換します。
+    /// </summary>
+    /// <param name="itemPath">変換対象のアイテムパス。</param>
+    /// <returns>正規化後のパス。&lt;root&gt; プレフィックスを持たない場合は元の itemPath をそのまま返します。</returns>
+    public static string NormalizeStoredPath(string itemPath)
+    {
+        if (string.IsNullOrEmpty(itemPath) || !itemPath.StartsWith(RootFolderPrefix)) return itemPath;
+
+        var relativePath = PathUtils.FixDirectorySeparatorChar(itemPath[RootFolderPrefix.Length..], '/').TrimStart('/');
+        return relativePath.Length == 0 ? RootFolderPrefix : $"{RootFolderPrefix}/{relativePath}";
     }
 }

@@ -58,6 +58,24 @@ public static class PathUtils
     public static bool IsPdfFile(string filePath) => Path.GetExtension(filePath).Equals(".pdf", StringComparison.CurrentCultureIgnoreCase);
 
     /// <summary>
+    /// パス文字列に含まれるディレクトリ区切り文字を、指定した文字に統一します。
+    /// </summary>
+    /// <param name="path">変換対象のパス文字列。</param>
+    /// <param name="directorySeparatorChar">統一先のディレクトリ区切り文字。省略時は保存用の '/' を使用します。</param>
+    /// <returns>区切り文字を統一したパス文字列。空または null の場合は元の値をそのまま返します。</returns>
+    public static string FixDirectorySeparatorChar(string path, char directorySeparatorChar = '/')
+    {
+        if (string.IsNullOrEmpty(path)) return path;
+
+        if (directorySeparatorChar == '/')
+            return path.Replace('\\', '/');
+        if (directorySeparatorChar == '\\')
+            return path.Replace('/', '\\');
+
+        return path.Replace('/', directorySeparatorChar).Replace('\\', directorySeparatorChar);
+    }
+
+    /// <summary>
     /// 指定したパス文字列の FNV-1a ハッシュを計算し、8桁の16進数文字列として返します。
     /// </summary>
     /// <param name="path">ハッシュ化するパス文字列。</param>
