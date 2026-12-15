@@ -22,7 +22,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class SettingsViewModel : ViewModelBase, IInitializable
+public partial class SettingsViewModel : ViewModelBase, IInitializable, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
     [Reactive] public partial IEnumerable<string> Languages { get; set; } = [];
@@ -503,4 +503,6 @@ public partial class SettingsViewModel : ViewModelBase, IInitializable
 
         IsVisible = false;
     }
+
+    public void OnCloseRequested() => IsVisible = false; // 何も反映せずに閉じる
 }

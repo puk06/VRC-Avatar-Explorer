@@ -15,7 +15,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class ImportDataViewModel : ViewModelBase, IInitializable
+public partial class ImportDataViewModel : ViewModelBase, IInitializable, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
     [Reactive] public partial int SelectedImportSourceIndex { get; set; }
@@ -177,4 +177,5 @@ public partial class ImportDataViewModel : ViewModelBase, IInitializable
     }
 
     private void Close() => IsVisible = false;
+    public void OnCloseRequested() => Close();
 }

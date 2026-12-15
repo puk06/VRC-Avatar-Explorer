@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using AvatarExplorer.Core.Extensions;
+using AvatarExplorer.UI.Interfaces;
 using AvatarExplorer.UI.ViewModels.Component;
 using PDFtoImage;
 using ReactiveUI;
@@ -10,7 +11,7 @@ using SkiaSharp;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class PdfViewerViewModel : ViewModelBase
+public partial class PdfViewerViewModel : ViewModelBase, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
     public ObservableCollection<PdfPageViewModel> Pages { get; set; } = [];
@@ -90,4 +91,6 @@ public partial class PdfViewerViewModel : ViewModelBase
         Pages.ForEach(i => i.Dispose());
         Pages.Clear();
     }
+
+    public void OnCloseRequested() => Close();
 }

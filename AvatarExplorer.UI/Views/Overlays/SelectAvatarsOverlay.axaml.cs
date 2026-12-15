@@ -7,7 +7,7 @@ using AvatarExplorer.UI.Services;
 
 namespace AvatarExplorer.UI.Views.Overlays;
 
-public partial class SelectAvatarsOverlay : UserControl
+public partial class SelectAvatarsOverlay : ClosableViewBase
 {
     public SelectAvatarsOverlay()
     {

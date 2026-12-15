@@ -1,9 +1,8 @@
-using Avalonia.Controls;
 using AvatarExplorer.UI.Services;
 
 namespace AvatarExplorer.UI.Views.Overlays;
 
-public partial class YesNoDialogOverlay : UserControl
+public partial class YesNoDialogOverlay : OverlayViewBase
 {
     public YesNoDialogOverlay()
     {

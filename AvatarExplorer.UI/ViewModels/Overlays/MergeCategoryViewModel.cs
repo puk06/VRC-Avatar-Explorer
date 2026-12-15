@@ -3,6 +3,7 @@ using AvatarExplorer.Core.Extensions;
 using AvatarExplorer.Core.Localization;
 using AvatarExplorer.Core.Models.Items;
 using AvatarExplorer.Core.Services.System.Repositories;
+using AvatarExplorer.UI.Interfaces;
 using AvatarExplorer.UI.Localization;
 using AvatarExplorer.UI.Services;
 using AvatarExplorer.UI.ViewModels.Component;
@@ -12,7 +13,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class MergeCategoryViewModel : ViewModelBase
+public partial class MergeCategoryViewModel : ViewModelBase, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
     [Reactive] public partial ObservableCollection<ItemCategoryViewModel> Categories { get; set; } = [];
@@ -99,4 +100,6 @@ public partial class MergeCategoryViewModel : ViewModelBase
         SelectedTargetCategoryIndex = -1;
         IsVisible = false;
     }
+
+    public void OnCloseRequested() => Cancel();
 }

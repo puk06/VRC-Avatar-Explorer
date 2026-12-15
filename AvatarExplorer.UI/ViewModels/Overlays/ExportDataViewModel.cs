@@ -14,7 +14,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class ExportDataViewModel : ViewModelBase, IInitializable
+public partial class ExportDataViewModel : ViewModelBase, IInitializable, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
     [Reactive] public partial int SelectedExportTypeIndex { get; set; }
@@ -114,6 +114,7 @@ public partial class ExportDataViewModel : ViewModelBase, IInitializable
         }
     }
     private void Close() => IsVisible = false;
+    public void OnCloseRequested() => Close();
 
     private async ValueTask<string?> GetLocalizedType(ItemType type)
     {

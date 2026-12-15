@@ -1,4 +1,5 @@
 using AvatarExplorer.Core.Localization;
+using AvatarExplorer.UI.Interfaces;
 using AvatarExplorer.UI.Localization;
 using AvatarExplorer.UI.Services;
 using ReactiveUI;
@@ -6,7 +7,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class ResetDatabaseViewModel : ViewModelBase
+public partial class ResetDatabaseViewModel : ViewModelBase, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
 
@@ -66,4 +67,5 @@ public partial class ResetDatabaseViewModel : ViewModelBase
     }
 
     private void Close() => IsVisible = false;
+    public void OnCloseRequested() => Close();
 }

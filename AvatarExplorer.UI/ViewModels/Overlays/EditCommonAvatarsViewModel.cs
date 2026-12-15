@@ -16,7 +16,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class EditCommonAvatarsViewModel : ViewModelBase, IInitializable
+public partial class EditCommonAvatarsViewModel : ViewModelBase, IInitializable, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
 
@@ -74,6 +74,7 @@ public partial class EditCommonAvatarsViewModel : ViewModelBase, IInitializable
         SelectedGroupIndex = -1;
         IsVisible = false;
     }
+    public void OnCloseRequested() => Close();
 
     private void SelectItem(ItemViewModel item)
     {

@@ -1,5 +1,6 @@
 using Avalonia.Controls.Notifications;
 using AvatarExplorer.Core.Localization;
+using AvatarExplorer.UI.Interfaces;
 using AvatarExplorer.UI.Localization;
 using AvatarExplorer.UI.Services;
 using AvatarExplorer.UI.Services.System;
@@ -8,7 +9,7 @@ using ReactiveUI.SourceGenerators;
 
 namespace AvatarExplorer.UI.ViewModels.Overlays;
 
-public partial class FetchAllVariationHashesViewModel : ViewModelBase
+public partial class FetchAllVariationHashesViewModel : ViewModelBase, IClosableViewModel
 {
     [Reactive] public partial bool IsVisible { get; set; }
     [Reactive] public partial string Status { get; set; } = string.Empty;
@@ -192,5 +193,11 @@ public partial class FetchAllVariationHashesViewModel : ViewModelBase
         _cancellationTokenSource?.Cancel();
         IsCancelable = false;
         Status = Localizer.Instance[Loc.FetchAllVariationHashes.Status.Cancelling];
+    }
+
+    public void OnCloseRequested()
+    {
+        if (_isRunning) Cancel();
+        Close();
     }
 }
