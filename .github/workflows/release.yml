@@ -117,13 +117,12 @@ jobs:
           fi
           echo "ASSET_PATH=${OUTPUT_NAME}" >> $GITHUB_ENV
 
-      - name: Upload Asset
-        uses: softprops/action-gh-release@v2
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
         with:
-          draft: true
-          files: ${{ env.ASSET_PATH }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: asset-${{ matrix.runtime }}
+          path: ${{ env.ASSET_PATH }}
+          retention-days: 1
 
   build-appimage:
     needs: create-release
@@ -220,13 +219,12 @@ jobs:
           # Verify that the bundled .NET runtime and native SkiaSharp library can start.
           AVATAREXPLORER_SKIA_SMOKE_TEST=1 ./squashfs-root/AppRun
 
-      - name: Upload Asset
-        uses: softprops/action-gh-release@v2
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
         with:
-          draft: true
-          files: ${{ env.ASSET_PATH }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: asset-appimage-${{ matrix.variant.runtime }}
+          path: ${{ env.ASSET_PATH }}
+          retention-days: 1
 
   build-flatpak:
     needs: create-release
@@ -263,10 +261,66 @@ jobs:
           cache-key: flatpak-builder-${{ github.sha }}
           arch: ${{ matrix.variant.arch }}
 
-      - name: Upload Asset
-        uses: softprops/action-gh-release@v2
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
         with:
-          draft: true
-          files: com.github.puk06.vrc_avatar_explorer-${{ matrix.variant.arch }}.flatpak
+          name: asset-flatpak-${{ matrix.variant.arch }}
+          path: com.github.puk06.vrc_avatar_explorer-${{ matrix.variant.arch }}.flatpak
+          retention-days: 1
+
+  publish-release:
+    needs:
+      - create-release
+      - build-and-upload
+      - build-appimage
+      - build-flatpak
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Build Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: asset-*
+          merge-multiple: true
+
+      - name: Upload Assets in Order
+        shell: bash
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          # Explicit order so the release page is grouped by platform
+          # and stable regardless of which build finishes first.
+          patterns=(
+            "VRC-Avatar-Explorer_*-win-x64_setup.exe"
+            "VRC-Avatar-Explorer_*-win-arm64_setup.exe"
+            "VRC-Avatar-Explorer_*-osx-arm64.zip"
+            "VRC-Avatar-Explorer_*-linux-x64.tar.gz"
+            "VRC-Avatar-Explorer_*-linux-arm64.tar.gz"
+            "VRC-Avatar-Explorer_*-linux-musl-x64.tar.gz"
+            "VRC-Avatar-Explorer_*-linux-x64.AppImage"
+            "VRC-Avatar-Explorer_*-linux-arm64.AppImage"
+            "com.github.puk06.vrc_avatar_explorer-x86_64.flatpak"
+            "com.github.puk06.vrc_avatar_explorer-aarch64.flatpak"
+          )
+
+          files=()
+          for pattern in "${patterns[@]}"; do
+            matches=(dist/$pattern)
+            if [ "${#matches[@]}" -ne 1 ]; then
+              echo "Expected exactly one asset matching '${pattern}', found ${#matches[@]}" >&2
+              exit 1
+            fi
+            files+=("${matches[0]}")
+          done
+
+          for file in "${files[@]}"; do
+            echo "Uploading $(basename "$file")"
+            gh release upload "$REF_NAME" "$file" --clobber
+          done
