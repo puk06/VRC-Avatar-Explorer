@@ -845,6 +845,8 @@ public static class Loc
         public const string IncludeHidden = "AdvancedSearch.IncludeHidden";
         public const string ToggleNegation = "AdvancedSearch.ToggleNegation";
         public const string Remove = "AdvancedSearch.Remove";
+        public const string SearchAgain = "AdvancedSearch.SearchAgain";
+        public const string Clear = "AdvancedSearch.Clear";
     }
     public static class BulkImport
     {

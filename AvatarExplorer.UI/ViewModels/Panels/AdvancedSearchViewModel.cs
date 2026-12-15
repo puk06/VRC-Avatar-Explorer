@@ -40,11 +40,15 @@ public partial class AdvancedSearchViewModel : ViewModelBase, IInitializable
     public event Action? SearchPropertyChanged;
     public IReactiveCommand AddCategoryCommand { get; }
     public IReactiveCommand AddTagCommand { get; }
+    public IReactiveCommand ClearCommand { get; }
+    public IReactiveCommand SearchCommand { get; }
 
     public AdvancedSearchViewModel()
     {
         AddCategoryCommand = ReactiveCommand.Create(AddNewCategory);
         AddTagCommand = ReactiveCommand.Create(AddNewTag);
+        ClearCommand = ReactiveCommand.Create(ClearSearchFields);
+        SearchCommand = ReactiveCommand.Create(() => SearchPropertyChanged?.Invoke());
         SelectedCategories.CollectionChanged += (_, _) => SearchPropertyChanged?.Invoke();
         SelectedTags.CollectionChanged += (_, _) => SearchPropertyChanged?.Invoke();
         InitializableRegistry.Register(0, this);
@@ -193,5 +197,29 @@ public partial class AdvancedSearchViewModel : ViewModelBase, IInitializable
         ExistingTags = string.IsNullOrWhiteSpace(TagSearchText)
             ? tags.ToList()
             : tags.Where(tag => tag.Contains(TagSearchText, StringComparison.OrdinalIgnoreCase)).ToList();
+    }
+
+    private void ClearSearchFields()
+    {
+        Title = string.Empty;
+        Author = string.Empty;
+        BoothId = string.Empty;
+        SupportedAvatar = string.Empty;
+        SelectedCategories.Clear();
+        SelectedCategoryIndex = -1;
+        CategorySearchText = string.Empty;
+        NewCategory = string.Empty;
+        Memo = string.Empty;
+        ImplementedAvatar = string.Empty;
+        NotImplementedAvatar = string.Empty;
+        SelectedTags.Clear();
+        SelectedTagIndex = -1;
+        TagSearchText = string.Empty;
+        NewTag = string.Empty;
+        CommonAvatar = string.Empty;
+        IsOr = false;
+        IncludeHidden = false;
+
+        SearchPropertyChanged?.Invoke();
     }
 }

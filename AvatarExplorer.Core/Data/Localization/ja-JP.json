@@ -505,6 +505,8 @@
     "AdvancedSearch.IncludeHidden": "非表示アイテムを含める",
     "AdvancedSearch.ToggleNegation": "除外の切り換え",
     "AdvancedSearch.Remove": "削除",
+    "AdvancedSearch.SearchAgain": "再検索",
+    "AdvancedSearch.Clear": "クリア",
 
     "BulkImport.Hint": "アイテム・ファイルの右クリックメニュー、またはアイテムのドラッグ＆ドロップから追加できます。",
     "BulkImport.Import": "一括インポート",
