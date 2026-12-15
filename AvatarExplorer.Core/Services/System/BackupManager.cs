@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Security.Cryptography;
 using AvatarExplorer.Core.Extensions;
 using AvatarExplorer.Core.Services.IO;
 using AvatarExplorer.Core.Utils;
@@ -27,6 +28,7 @@ public class BackupManager
     private Task? _backupTask;
     private DateTime _lastBackupDate = DateTime.MinValue;
     private string _backupRootFolderPath = string.Empty;
+    private readonly Dictionary<string, string> _lastBackupFileHashes = [];
 
     internal void StartAutoBackup(int intervalMinutes, string backupRootFolderPath)
     {
@@ -86,6 +88,28 @@ public class BackupManager
     {
         try
         {
+            var filesToBackup = BackupFiles.Where(File.Exists).ToList();
+            var currentFileHashes = new Dictionary<string, string>();
+
+            try
+            {
+                foreach (var filePath in filesToBackup)
+                {
+                    await using var stream = File.OpenRead(filePath);
+                    var hashBytes = await SHA256.HashDataAsync(stream, token);
+                    currentFileHashes[filePath] = Convert.ToHexStringLower(hashBytes);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                return Result.Success;
+            }
+
+            if (HasNoChanges(currentFileHashes))
+            {
+                return Result.Success;
+            }
+
             var now = DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss", CultureInfo.InvariantCulture);
             var backupFolderPath = Path.Combine(_backupRootFolderPath, now);
 
@@ -101,7 +125,6 @@ public class BackupManager
 
             int successCount = 0;
             int failureCount = 0;
-            var filesToBackup = BackupFiles.Where(File.Exists);
 
             foreach (var filePath in filesToBackup)
             {
@@ -134,6 +157,12 @@ public class BackupManager
             // Only mark backup as successful if all files were copied successfully
             if (failureCount == 0 && successCount > 0)
             {
+                _lastBackupFileHashes.Clear();
+                foreach (var (filePath, hash) in currentFileHashes)
+                {
+                    _lastBackupFileHashes[filePath] = hash;
+                }
+
                 _lastBackupDate = DateTime.Now;
                 return Result.Success;
             }
@@ -154,6 +183,19 @@ public class BackupManager
             ErrorManager.Instance.PostInternalError("Failed to execute backup.", ex);
             return Error.Failure(description: "Failed to execute backup.");
         }
+    }
+
+    private bool HasNoChanges(Dictionary<string, string> currentFileHashes)
+    {
+        if (_lastBackupFileHashes.Count != currentFileHashes.Count) return false;
+
+        foreach (var (filePath, hash) in currentFileHashes)
+        {
+            if (!_lastBackupFileHashes.TryGetValue(filePath, out var lastHash) || lastHash != hash)
+                return false;
+        }
+
+        return true;
     }
 
     /// <summary>
