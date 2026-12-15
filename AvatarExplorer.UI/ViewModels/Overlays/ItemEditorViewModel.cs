@@ -532,12 +532,6 @@ public partial class ItemEditorViewModel : ViewModelBase, IClosableViewModel
             AuthorId = boothData.Shop.Id;
             BoothId = boothData.BoothId.ToString();
             ThumbnailUrl = boothData.ThumbnailUrl;
-
-            NotificationManager.Show(
-                Localizer.Instance[Loc.Success.Default],
-                Localizer.Instance[Loc.Success.FetchItemInfo],
-                NotificationType.Success
-            );
         }
         else
         {

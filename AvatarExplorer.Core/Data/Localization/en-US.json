@@ -219,7 +219,6 @@
     "Success.RenameCustomCategory": "Custom category renamed successfully",
     "Success.ClipboardSet": "Copied to clipboard",
     "Success.FetchItemThumbnail": "Item thumbnail update completed",
-    "Success.FetchItemInfo": "Retrieved item information",
     "Success.ItemFileAdd": "Item file addition completed",
     "Success.ItemFolderAdd": "Item folder addition completed",
     "Success.FetchAllItemThumbnails": "Bulk thumbnail fetch completed ({0} succeeded)",

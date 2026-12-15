@@ -355,7 +355,6 @@ public static class Loc
         public const string RenameCustomCategory = "Success.RenameCustomCategory";
         public const string ClipboardSet = "Success.ClipboardSet";
         public const string FetchItemThumbnail = "Success.FetchItemThumbnail";
-        public const string FetchItemInfo = "Success.FetchItemInfo";
         public const string ItemFileAdd = "Success.ItemFileAdd";
         public const string ItemFolderAdd = "Success.ItemFolderAdd";
         public const string FetchAllItemThumbnails = "Success.FetchAllItemThumbnails";
