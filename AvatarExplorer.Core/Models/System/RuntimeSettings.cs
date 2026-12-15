@@ -67,4 +67,14 @@ public record RuntimeSettings
     /// チェック対象のアップデートチャンネル。
     /// </summary>
     public UpdateChannel UpdateChannel { get; init; } = UpdateChannel.Stable;
+
+    /// <summary>
+    /// Unitypackage を開く際にカスタムコマンドを使用するかどうか。
+    /// </summary>
+    public bool UseCustomUnitypackageCommand { get; init; } = false;
+
+    /// <summary>
+    /// Unitypackage を開く際に実行するカスタムコマンド。{path} がファイルパスに置換されます。
+    /// </summary>
+    public string CustomUnitypackageCommand { get; init; } = string.Empty;
 }

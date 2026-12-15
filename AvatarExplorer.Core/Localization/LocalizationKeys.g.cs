@@ -726,6 +726,16 @@ public static class Loc
             public const string Description = "Settings.ErrorLog.Description";
             public const string OpenErrorLog = "Settings.ErrorLog.OpenErrorLog";
         }
+        public static class CustomUnitypackageCommand
+        {
+            public const string Title = "Settings.CustomUnitypackageCommand.Title";
+            public const string Description = "Settings.CustomUnitypackageCommand.Description";
+            public static class ExecutionCommand
+            {
+                public const string Title = "Settings.CustomUnitypackageCommand.ExecutionCommand.Title";
+                public const string Description = "Settings.CustomUnitypackageCommand.ExecutionCommand.Description";
+            }
+        }
         public static class RegisterScheme
         {
             public static class VRCAE

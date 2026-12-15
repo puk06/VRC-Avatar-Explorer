@@ -60,6 +60,8 @@ public partial class SettingsViewModel : ViewModelBase, IInitializable, IClosabl
     [Reactive] public partial string MaxDegreeOfParallelism { get; set; } = string.Empty;
     [Reactive] public partial bool CheckForUpdate { get; set; }
     [Reactive] public partial int SelectedUpdateChannel { get; set; }
+    [Reactive] public partial bool UseCustomUnitypackageCommand { get; set; }
+    [Reactive] public partial string CustomUnitypackageCommand { get; set; } = string.Empty;
     [Reactive] public partial Bitmap? GithubUserImage { get; set; } = null;
     [Reactive] public partial string VRCAESchemeStatusText { get; set; } = string.Empty;
     [Reactive] public partial string BLMSchemeStatusText { get; set; } = string.Empty;
@@ -171,6 +173,8 @@ public partial class SettingsViewModel : ViewModelBase, IInitializable, IClosabl
         MaxDegreeOfParallelism = runtimeSettings.MaxDegreeOfParallelism.ToString();
         CheckForUpdate = runtimeSettings.CheckForUpdate;
         SelectedUpdateChannel = (int)runtimeSettings.UpdateChannel;
+        UseCustomUnitypackageCommand = runtimeSettings.UseCustomUnitypackageCommand;
+        CustomUnitypackageCommand = runtimeSettings.CustomUnitypackageCommand;
         SelectedSortOrder = (int)preferences.SortOrder;
         SelectedSortDirection = preferences.SortDirection;
         SelectedImplementedSort = (int)preferences.ImplementedSort;
@@ -466,7 +470,9 @@ public partial class SettingsViewModel : ViewModelBase, IInitializable, IClosabl
             MaxDegreeOfParallelism = ValueParser.Int(MaxDegreeOfParallelism, 4),
             AutoChangeUnitypackagePath = AutoChangeUnitypackagePath,
             CheckForUpdate = CheckForUpdate,
-            UpdateChannel = (UpdateChannel)SelectedUpdateChannel
+            UpdateChannel = (UpdateChannel)SelectedUpdateChannel,
+            UseCustomUnitypackageCommand = UseCustomUnitypackageCommand,
+            CustomUnitypackageCommand = CustomUnitypackageCommand
         };
     }
     private void Apply()
