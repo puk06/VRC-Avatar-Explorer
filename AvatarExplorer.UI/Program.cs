@@ -78,21 +78,34 @@ static class Program
     /// </summary>
     private static bool IsSingleInstance()
     {
-        // Linux では Windows とは違い、"Global\" とつけないとグローバルに Mutex が出来ない。
-        var mutexName = ProcessUtils.IsLinux() ? "Global\\" + MutexName : MutexName;
-
-        // 非所有で生成したうえで待機することで、Mutex の参照を確実に保持したまま所有判定を行う。
-        _singleInstanceMutex = new(false, mutexName);
-
-        try
+        if (ProcessUtils.IsLinux())
         {
-            return _singleInstanceMutex.WaitOne(0);
+            // Linux では Windows 向けの判定方式ではうまく判定できない
+            
+            // Linux では Windows とは違い、"Global\" とつけないとグローバルに Mutex が出来ない。
+            var mutexName = "Global\\" + MutexName;
+
+            // Single Instance Check
+            Mutex _ = new(true, mutexName, out bool isNew);
+
+            return isNew;
         }
-        catch (AbandonedMutexException)
+        else
         {
-            // 前回のインスタンスが Mutex を解放せずに終了した場合も、ここで所有権を引き継いでいるため
-            // 新しいインスタンスとして起動を続行する。
-            return true;
+            var mutexName = MutexName;
+            // 非所有で生成したうえで待機することで、Mutex の参照を確実に保持したまま所有判定を行う。
+            _singleInstanceMutex = new(false, mutexName);
+
+            try
+            {
+                return _singleInstanceMutex.WaitOne(0);
+            }
+            catch (AbandonedMutexException)
+            {
+                // 前回のインスタンスが Mutex を解放せずに終了した場合も、ここで所有権を引き継いでいるため
+                // 新しいインスタンスとして起動を続行する。
+                return true;
+            }
         }
     }
 
