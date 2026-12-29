@@ -115,9 +115,16 @@ EOF
 # hardened runtime is required for this local ad-hoc signature.
 while IFS= read -r -d '' binary; do
     if /usr/bin/file -b "$binary" | /usr/bin/grep -q 'Mach-O'; then
+        # Discard the existing signature first. On macOS 26, codesign can fail
+        # while replacing some pre-signed binaries (e.g. .NET runtime dylibs)
+        # with "timestamps differ by ... - check your system clock".
+        /usr/bin/codesign --remove-signature "$binary" >/dev/null 2>&1 || true
         /usr/bin/codesign --force --sign - "$binary"
     fi
 done < <(/usr/bin/find "$bundle/Contents/Resources" "$bundle/Contents/Frameworks" -type f -print0)
+if /usr/bin/file -b "$bundle/Contents/MacOS/AvatarExplorer" | /usr/bin/grep -q 'Mach-O'; then
+    /usr/bin/codesign --remove-signature "$bundle/Contents/MacOS/AvatarExplorer" >/dev/null 2>&1 || true
+fi
 /usr/bin/codesign --force --sign - "$bundle"
 /usr/bin/codesign --verify --deep --strict "$bundle"
 
